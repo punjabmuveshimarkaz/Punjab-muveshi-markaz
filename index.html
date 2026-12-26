@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>پنجاب مویشی مرکز</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-dark: #14532d;
+      --green-main: #15803d;
+      --green-light: #dcfce7;
+      --cream: #f7f8f5;
+      --card-bg: #ffffff;
+      --text-main: #14211b;
+      --text-muted: #4b5e54;
+      --border: #d7e2da;
+      --accent: #b45309;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Nastaliq Urdu", serif;
+      background: var(--cream);
+      color: var(--text-main);
+      line-height: 2.2;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-main));
+      color: #fff;
+      padding: 24px 16px 28px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(20, 83, 45, 0.18);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      font-weight: 700;
+      line-height: 2;
+    }
+
+    header p {
+      margin: 4px 0 0;
+      font-size: 0.98rem;
+      opacity: 0.95;
+    }
+
+    .topbar-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .btn-top {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-top:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 22px auto 48px;
+      padding: 0 16px;
+    }
+
+    .district-banner {
+      background: linear-gradient(120deg, #1b4332, #2d6a4f);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .district-banner h2 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    .district-banner p {
+      margin: 4px 0 0;
+      font-size: 0.92rem;
+      opacity: 0.92;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      color: var(--green-dark);
+      margin: 8px 0 14px;
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      display: block;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      text-align: center;
+      text-decoration: none;
+      color: var(--text-main);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--green-main);
+      box-shadow: 0 8px 20px rgba(21, 128, 61, 0.12);
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      display: block;
+    }
+
+    .card-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .platform-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      text-decoration: none;
+      color: var(--text-main);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .platform-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--green-main);
+    }
+
+    .platform-info strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--green-dark);
+    }
+
+    .platform-info span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      direction: ltr;
+      text-align: right;
+    }
+
+    .platform-badge {
+      background: var(--green-light);
+      color: var(--green-dark);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .platform-card.soon {
+      opacity: 0.82;
+      border-style: dashed;
+    }
+
+    .platform-card.soon .platform-badge {
+      background: #fef3c7;
+      color: var(--accent);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--green-dark);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 999;
+    }
+
+    .toast.show { opacity: 1; }
+
+    footer {
+      text-align: center;
+      padding: 18px 16px 28px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header id="page-header"></header>
+  <main id="app"></main>
+  <footer id="page-footer">پنجاب مویشی مرکز — ڈیجیٹل میڈیا نیٹ ورک</footer>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. ہر ڈویژن کا اپنا واٹس ایپ نمبر (بین الاقوامی فارمیٹ بغیر + کے)
+    // =========================================================================
+    const DIVISION_WHATSAPP = {
+      faisalabad: "923457161037",
+      lahore: "923000000000",
+      multan: "923000000000",
+      sahiwal: "923000000000",
+      sargodha: "923000000000",
+      bahawalpur: "923000000000",
+      dgkhan: "923000000000",
+      rawalpindi: "923000000000",
+      gujranwala: "923000000000",
+      gujrat: "923000000000"
+    };
+
+    // =========================================================================
+    // 2. تحصیل کے اصلی لنکس (نئی تحصیل شامل کرنے کے لیے نیچے اسی طرح پیسٹ کریں)
+    // =========================================================================
+    const CUSTOM_TEHSIL_LINKS = {
+      "faisalabad/toba-tek-singh/gojra": {
+        fbPage: "https://www.facebook.com/FSDMM",
+        fbGroup: "https://www.facebook.com/share/g/1Ek4PprNvQ/",
+        waGroup: "https://chat.whatsapp.com/GjsCY5d4zW4520z8mugbRk?s=cl&p=a&iam=2",
+        tiktok: "", // ٹک ٹاک لنک جب تیار ہو یہاں پیسٹ کریں
+        youtube: "https://www.youtube.com/@fsdmuveshimarkaz",
+        waNumber: "03457161037",
+        saleNumber: "03457161037"
+      }
+    };
+
+    // =========================================================================
+    // 3. پنجاب کے 10 ڈویژنز، اضلاع اور تحصیلیں
+    // =========================================================================
+    const DATA = {
+      faisalabad: {
+        name: "فیصل آباد",
+        districts: {
+          "toba-tek-singh": {
+            name: "ٹوبہ ٹیک سنگھ",
+            tehsils: {
+              "gojra": "گوجرہ",
+              "toba-tek-singh": "ٹوبہ ٹیک سنگھ",
+              "kamalia": "کمالیہ",
+              "pir-mahal": "پیر محل"
+            }
+          },
+          "faisalabad-city": {
+            name: "فیصل آباد",
+            tehsils: {
+              "faisalabad-city": "فیصل آباد سٹی",
+              "faisalabad-sadar": "فیصل آباد صدر",
+              "jaranwala": "جڑانوالہ",
+              "samundri": "سمندری",
+              "tandlianwala": "تاندلیانوالہ",
+              "chak-jhumra": "چک جھمرہ"
+            }
+          },
+          "jhang": {
+            name: "جھنگ",
+            tehsils: {
+              "jhang": "جھنگ",
+              "shorkot": "شورکوٹ",
+              "ahmadpur-sial": "احمد پور سیال",
+              "athara-hazari": "اٹھارہ ہزاری"
+            }
+          },
+          "chiniot": {
+            name: "چنیوٹ",
+            tehsils: {
+              "chiniot": "چنیوٹ",
+              "bhawana": "بھوانہ",
+              "lalian": "لالیاں"
+            }
+          }
+        }
+      },
+      lahore: {
+        name: "لاہور",
+        districts: {
+          "lahore": { name: "لاہور", tehsils: { "lahore-city": "لاہور سٹی", "cantt": "لاہور کینٹ", "model-town": "ماڈل ٹاؤن", "raiwind": "رائیونڈ", "shalimar": "شالیمار" } },
+          "sheikhupura": { name: "شیخوپورہ", tehsils: { "sheikhupura": "شیخوپورہ", "ferozewala": "فیروزوالہ", "muridke": "مریدکے", "safdarabad": "صفدرآباد", "sharaqpur": "شرقپور" } },
+          "kasur": { name: "قصور", tehsils: { "kasur": "قصور", "chunian": "چونیاں", "pattoki": "پتوکی", "kot-radha-kishan": "کوٹ رادھا کشن" } },
+          "nankana-sahib": { name: "ننکانہ صاحب", tehsils: { "nankana-sahib": "ننکانہ صاحب", "sangla-hill": "سانگلہ ہل", "shahkot": "شاہکوٹ" } }
+        }
+      },
+      multan: {
+        name: "ملتان",
+        districts: {
+          "multan": { name: "ملتان", tehsils: { "multan-city": "ملتان سٹی", "multan-sadar": "ملتان صدر", "shujabad": "شجاع آباد", "jalalpur-pirwala": "جلالپور پیروالا" } },
+          "khanewal": { name: "خانیوال", tehsils: { "khanewal": "خانیوال", "kabirwala": "کبیروالا", "mian-channu": "میاں چنوں", "jahanian": "جہانیاں" } },
+          "lodhran": { name: "لودھراں", tehsils: { "lodhran": "لودھراں", "dunyapur": "دنیا پور", "kahror-pacca": "کہروڑ پکا" } },
+          "vehari": { name: "وہاڑی", tehsils: { "vehari": "وہاڑی", "burewala": "بورے والا", "mailsi": "میلسی" } }
+        }
+      },
+      sahiwal: {
+        name: "ساہیوال",
+        districts: {
+          "sahiwal": { name: "ساہیوال", tehsils: { "sahiwal": "ساہیوال", "chichawatni": "چیچہ وطنی" } },
+          "okara": { name: "اوکاڑہ", tehsils: { "okara": "اوکاڑہ", "depalpur": "دیپالپور", "renala-khurd": "رینالہ خورد" } },
+          "pakpattan": { name: "پاکپتن", tehsils: { "pakpattan": "پاکپتن", "arifwala": "عارف والا" } }
+        }
+      },
+      sargodha: {
+        name: "سرگودھا",
+        districts: {
+          "sargodha": { name: "سرگودھا", tehsils: { "sargodha": "سرگودھا", "bhalwal": "بھلوال", "shahpur": "شاہ پور", "sillanwali": "سلانوالی", "kot-momin": "کوٹ مومن", "sahiwal-sgd": "ساہیوال", "bhera": "بھیرہ" } },
+          "khushab": { name: "خوشاب", tehsils: { "khushab": "خوشاب", "noorpur-thal": "نور پور تھل", "quaidabad": "قائد آباد", "naushera": "نوشہرہ" } },
+          "mianwali": { name: "میانوالی", tehsils: { "mianwali": "میانوالی", "isa-khel": "عیسیٰ خیل", "piplan": "پپلاں" } },
+          "bhakkar": { name: "بھکر", tehsils: { "bhakkar": "بھکر", "darya-khan": "دریا خان", "kalurkot": "کلورکوٹ", "mankera": "منکیرہ" } }
+        }
+      },
+      bahawalpur: {
+        name: "بہاولپور",
+        districts: {
+          "bahawalpur": { name: "بہاولپور", tehsils: { "bahawalpur": "بہاولپور", "ahmadpur-east": "احمد پور شرقیہ", "hasilpur": "حاصل پور", "khairpur-tamewali": "خیرپور ٹامیوالی", "yazman": "یزمان" } },
+          "bahawalnagar": { name: "بہاولنگر", tehsils: { "bahawalnagar": "بہاولنگر", "chishtian": "چشتیاں", "fort-abbas": "فورٹ عباس", "haroonabad": "ہارون آباد", "minchinabad": "منچن آباد" } },
+          "rahim-yar-khan": { name: "رحیم یار خان", tehsils: { "rahim-yar-khan": "رحیم یار خان", "khanpur": "خان پور", "liaquatpur": "لیاقت پور", "sadiqabad": "صادق آباد" } }
+        }
+      },
+      dgkhan: {
+        name: "ڈی جی خان",
+        districts: {
+          "dgkhan": { name: "ڈیرہ غازی خان", tehsils: { "dgkhan": "ڈیرہ غازی خان", "kot-chutta": "کوٹ چھٹہ", "taunsa": "تونسہ" } },
+          "muzaffargarh": { name: "مظفرگڑھ", tehsils: { "muzaffargarh": "مظفرگڑھ", "alipur": "علی پور", "jatoi": "جتوئی", "kot-addu": "کوٹ ادو" } },
+          "layyah": { name: "لیہ", tehsils: { "layyah": "لیہ", "chaubara": "چوبارہ", "karor-lal-esan": "کروڑ لعل عیسن" } },
+          "rajanpur": { name: "راجن پور", tehsils: { "rajanpur": "راجن پور", "jampur": "جام پور", "rojhan": "روجھان" } }
+        }
+      },
+      rawalpindi: {
+        name: "راولپنڈی",
+        districts: {
+          "rawalpindi": { name: "راولپنڈی", tehsils: { "rawalpindi": "راولپنڈی", "gujar-khan": "گوجر خان", "kahuta": "کہوٹہ", "kallar-syedan": "کلر سیداں", "kotli-sattian": "کوٹلی ستیاں", "murree": "مری", "taxila": "ٹیکسلا" } },
+          "attock": { name: "اٹک", tehsils: { "attock": "اٹک", "fateh-jang": "فتح جنگ", "hassan-abdal": "حسن ابدال", "hazro": "حضرو", "jand": "جنڈ", "pindi-gheb": "پنڈی گھیب" } },
+          "chakwal": { name: "چکوال", tehsils: { "chakwal": "چکوال", "choa-saidan-shah": "چوا سیدن شاہ", "kallar-kahar": "کلر کہار" } },
+          "jhelum": { name: "جہلم", tehsils: { "jhelum": "جہلم", "dina": "دینہ", "pind-dadan-khan": "پنڈ دادن خان", "sohawa": "سوہاوہ" } }
+        }
+      },
+      gujranwala: {
+        name: "گوجرانوالہ",
+        districts: {
+          "gujranwala": { name: "گوجرانوالہ", tehsils: { "gujranwala": "گوجرانوالہ", "kamoke": "کامونکی", "nowshera-virkan": "نوشہرہ ورکاں", "wazirabad": "وزیرآباد" } },
+          "sialkot": { name: "سیالکوٹ", tehsils: { "sialkot": "سیالکوٹ", "daska": "ڈسکہ", "pasrur": "پسرور", "sambrial": "سمبڑیال" } },
+          "narowal": { name: "نارووال", tehsils: { "narowal": "نارووال", "shakargarh": "شکرگڑھ", "zafarwal": "ظفروال" } }
+        }
+      },
+      gujrat: {
+        name: "گجرات",
+        districts: {
+          "gujrat": { name: "گجرات", tehsils: { "gujrat": "گجرات", "kharian": "کھاریاں", "sarai-alamgir": "سرائے عالمگیر" } },
+          "mandi-bahauddin": { name: "منڈی بہاؤالدین", tehsils: { "mandi-bahauddin": "منڈی بہاؤالدین", "malakwal": "ملکوال", "phalia": "پھالیہ" } },
+          "hafizabad": { name: "حافظ آباد", tehsils: { "hafizabad": "حافظ آباد", "pindi-bhattian": "پنڈی بھٹیاں" } }
+        }
+      }
+    };
+
+    const headerEl = document.getElementById("page-header");
+    const appEl = document.getElementById("app");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function copyCurrentLink() {
+      navigator.clipboard.writeText(window.location.href)
+        .then(() => showToast("ڈائریکٹ لنک کاپی ہو گیا!"))
+        .catch(() => showToast("لنک کاپی کرنے کے لیے ایڈریس بار استعمال کریں"));
+    }
+
+    function toWaUrl(numberStr, text = "") {
+      const digits = (numberStr || "").replace(/\D/g, "");
+      const intl = digits.startsWith("0") ? "92" + digits.slice(1) : digits;
+      return text
+        ? `https://wa.me/${intl}?text=${encodeURIComponent(text)}`
+        : `https://wa.me/${intl}`;
+    }
+
+    function render() {
+      const hash = decodeURIComponent(window.location.hash.replace(/^#\/?/, ""));
+      const parts = hash ? hash.split("/").filter(Boolean) : [];
+
+      // لیول 1: پنجاب مویشی مرکز (تمام 10 ڈویژنز)
+      if (parts.length === 0) {
+        document.title = "پنجاب مویشی مرکز";
+        headerEl.innerHTML = `
+          <h1>پنجاب مویشی مرکز</h1>
+          <p>اپنا ڈویژن منتخب کریں</p>
+          <div class="topbar-actions">
+            <button class="btn-top" onclick="copyCurrentLink()">لنک کاپی کریں</button>
+          </div>
+        `;
+        const cards = Object.entries(DATA).map(([divKey, div]) => `
+          <a class="card" href="#${divKey}">
+            <span class="card-title">${div.name} مویشی مرکز</span>
+            <span class="card-sub">${Object.keys(div.districts).length} اضلاع دیکھیں</span>
+          </a>
+        `).join("");
+        appEl.innerHTML = `<h2 class="section-title">تمام ڈویژنز</h2><div class="grid">${cards}</div>`;
+        return;
+      }
+
+      const [divKey, distKey, tehKey] = parts;
+      const division = DATA[divKey];
+      if (!division) {
+        window.location.hash = "";
+        return;
+      }
+
+      // لیول 2: ڈویژن پیج (صرف ڈویژن کا نام اور اضلاع)
+      if (parts.length === 1) {
+        document.title = `${division.name} مویشی مرکز`;
+        const divWa = DIVISION_WHATSAPP[divKey] || "923457161037";
+        headerEl.innerHTML = `
+          <h1>${division.name} مویشی مرکز</h1>
+          <p>اپنا ضلع منتخب کریں</p>
+          <div class="topbar-actions">
+            <a class="btn-top" href="#">← تمام ڈویژنز</a>
+            <button class="btn-top" onclick="copyCurrentLink()">ڈویژن لنک کاپی کریں</button>
+            <a class="btn-top" href="${toWaUrl(divWa)}" target="_blank" rel="noopener">واٹس ایپ رابطہ</a>
+          </div>
+        `;
+        const cards = Object.entries(division.districts).map(([dKey, dist]) => `
+          <a class="card" href="#${divKey}/${dKey}">
+            <span class="card-title">${dist.name} مویشی مرکز</span>
+            <span class="card-sub">${Object.keys(dist.tehsils).length} تحصیلیں دیکھیں</span>
+          </a>
+        `).join("");
+        appEl.innerHTML = `<h2 class="section-title">${division.name} کے اضلاع</h2><div class="grid">${cards}</div>`;
+        return;
+      }
+
+      const district = division.districts[distKey];
+      if (!district) {
+        window.location.hash = `#${divKey}`;
+        return;
+      }
+
+      // لیول 3: ضلع پیج (تصویری بینر + تحصیلیں)
+      if (parts.length === 2) {
+        document.title = `${district.name} مویشی مرکز`;
+        headerEl.innerHTML = `
+          <h1>${district.name} مویشی مرکز</h1>
+          <p>${division.name} ڈویژن — اپنی تحصیل منتخب کریں</p>
+          <div class="topbar-actions">
+            <a class="btn-top" href="#${divKey}">← ${division.name} اضلاع</a>
+            <button class="btn-top" onclick="copyCurrentLink()">ضلع لنک کاپی کریں</button>
+          </div>
+        `;
+        const cards = Object.entries(district.tehsils).map(([tKey, tName]) => `
+          <a class="card" href="#${divKey}/${distKey}/${tKey}">
+            <span class="card-title">${tName} مویشی مرکز</span>
+            <span class="card-sub">7 پلیٹ فارم لنکس دیکھیں</span>
+          </a>
+        `).join("");
+        appEl.innerHTML = `
+          <div class="district-banner">
+            <h2>ضلع ${district.name} — مویشی مرکز</h2>
+            <p>مقامی مویشی خرید و فروخت اور تصدیق شدہ گروپس جوائن کرنے کے لیے اپنی تحصیل پر کلک کریں</p>
+          </div>
+          <div class="grid">${cards}</div>
+        `;
+        return;
+      }
+
+      // لیول 4: تحصیل پیج (صرف تحصیل کا نام + 7 پلیٹ فارم لنکس)
+      const tehsilName = district.tehsils[tehKey];
+      if (!tehsilName) {
+        window.location.hash = `#${divKey}/${distKey}`;
+        return;
+      }
+
+      document.title = `${tehsilName} مویشی مرکز`;
+      headerEl.innerHTML = `
+        <h1>${tehsilName} مویشی مرکز</h1>
+        <p>جوائن کرنے کے لیے کسی بھی پلیٹ فارم پر کلک کریں</p>
+        <div class="topbar-actions">
+          <a class="btn-top" href="#${divKey}/${distKey}">← ${district.name} تحصیلیں</a>
+          <button class="btn-top" onclick="copyCurrentLink()">تحصیل لنک کاپی کریں</button>
+        </div>
+      `;
+
+      const fullKey = `${divKey}/${distKey}/${tehKey}`;
+      const custom = CUSTOM_TEHSIL_LINKS[fullKey] || {};
+      const divWa = DIVISION_WHATSAPP[divKey] || "923457161037";
+      const waContactNum = custom.waNumber || divWa;
+      const saleContactNum = custom.saleNumber || waContactNum;
+
+      const platforms = [
+        { title: "فیس بک پیج", sub: custom.fbPage ? "لائیک اور فالو کریں" : "لنک جلد شامل کیا جائے گا", url: custom.fbPage, badge: custom.fbPage ? "کھولیں" : "جلد" },
+        { title: "فیس بک گروپ", sub: custom.fbGroup ? "گروپ جوائن کریں" : "لنک جلد شامل کیا جائے گا", url: custom.fbGroup, badge: custom.fbGroup ? "جوائن کریں" : "جلد" },
+        { title: "واٹس ایپ گروپ", sub: custom.waGroup ? "براہِ راست گروپ جوائن کریں" : "لنک جلد شامل کیا جائے گا", url: custom.waGroup, badge: custom.waGroup ? "جوائن کریں" : "جلد" },
+        { title: "ٹک ٹاک اکاؤنٹ", sub: custom.tiktok ? "ویڈیوز دیکھیں اور فالو کریں
