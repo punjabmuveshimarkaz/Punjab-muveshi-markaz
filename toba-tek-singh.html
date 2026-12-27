@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ٹوبہ ٹیک سنگھ مویشی مرکز</title>
+  <link href="https://fonts.googleapis.com/css2?family=Gulzar&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Nastaliq Urdu", "Gulzar", serif;
+      background: #eef4ef;
+      color: #13221a;
+      line-height: 2.35;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0d3b20, #15803d);
+      color: #fff;
+      padding: 26px 16px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(13, 59, 32, 0.25);
+    }
+    .brand-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand-logo-img {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #ffffff;
+      border: 3px solid #eab308;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+      flex-shrink: 0;
+    }
+    header h1 {
+      margin: 0;
+      font-family: "Noto Nastaliq Urdu", "Gulzar", serif;
+      font-size: 2.15rem;
+      font-weight: 700;
+      line-height: 2.1;
+    }
+    .trust {
+      margin: 6px 0 0;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: #dcfce7;
+      line-height: 2.2;
+    }
+
+    .ticker {
+      background: #14532d;
+      color: #ffffff;
+      padding: 8px 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      overflow: hidden;
+      white-space: nowrap;
+      border-bottom: 3px solid #86efac;
+      line-height: 2.2;
+    }
+    .ticker-track {
+      display: inline-block;
+      padding-right: 100%;
+      animation: scroll-rtl 22s linear infinite;
+    }
+    @keyframes scroll-rtl {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(100%); }
+    }
+
+    main {
+      max-width: 860px;
+      margin: 20px auto;
+      padding: 0 14px 36px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+      min-height: 185px;
+      font-family: "Noto Nastaliq Urdu", "Gulzar", serif;
+      cursor: pointer;
+      text-decoration: none;
+      color: #13221a;
+      background: #ffffff;
+      border: 2px solid #cfe2d5;
+      border-top: 6px solid #15803d;
+      border-radius: 18px;
+      padding: 18px 14px;
+      box-shadow: 0 8px 20px rgba(19, 34, 26, 0.08);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover, .card:active {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(21, 128, 61, 0.18);
+    }
+
+    .card.featured {
+      grid-column: 1 / -1;
+      min-height: 160px;
+      background: #f6fdf8;
+      border-width: 2.5px;
+    }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: #dcfce7;
+      color: #14532d;
+    }
+    .card strong {
+      display: block;
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: #14532d;
+      line-height: 2.15;
+    }
+    .sub {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #334a3d;
+      margin: 2px 0 12px;
+      line-height: 2.1;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      width: 88%;
+      max-width: 420px;
+      padding: 6px 14px 10px;
+      border-radius: 12px;
+      background: #15803d;
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 2;
+    }
+
+    .wa { border-top-color: #16a34a; }
+    .wa .icon-wrap { background: #dcfce7; color: #15803d; }
+    .wa .cta-btn { background: #16a34a; }
+
+    .fb { border-top-color: #1877f2; }
+    .fb .icon-wrap { background: #dbeafe; color: #1877f2; }
+    .fb strong { color: #0f4c9c; }
+    .fb .cta-btn { background: #1877f2; }
+
+    .yt { border-top-color: #dc2626; }
+    .yt .icon-wrap { background: #fee2e2; color: #dc2626; }
+    .yt strong { color: #991b1b; }
+    .yt .cta-btn { background: #dc2626; }
+
+    .tt { border-top-color: #111827; }
+    .tt .icon-wrap { background: #e5e7eb; color: #111827; }
+    .tt strong { color: #111827; }
+    .tt .cta-btn { background: #111827; }
+
+    .upcoming {
+      background: #f8faf9;
+      border-color: #cbd5e1;
+      border-top-color: #64748b;
+    }
+    .upcoming .icon-wrap { background: #e2e8f0; color: #475569; }
+    .upcoming strong { color: #334155; }
+    .upcoming .cta-btn { background: #64748b; }
+
+    .notice {
+      display: none;
+      background: #fef3c7;
+      border: 2px solid #d97706;
+      color: #78350f;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      text-align: center;
+      line-height: 2.2;
+    }
+
+    .box {
+      background: #ffffff;
+      border: 2px solid #cfe2d5;
+      border-right: 6px solid #15803d;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(19, 34, 26, 0.06);
+    }
+    .box h2 { margin: 0 0 6px; color: #14532d; font-size: 1.5rem; font-weight: 700; line-height: 2.1; }
+    .box p { margin: 0; font-size: 1.1rem; font-weight: 600; color: #24382d; line-height: 2.3; }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      color: #4b5e54;
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 2.2;
+    }
+
+    @media (max-width: 520px) {
+      .brand-logo-img { width: 72px; height: 72px; }
+      header h1 { font-size: 1.8rem; }
+      .grid { gap: 10px; }
+      .card { padding: 14px 8px; min-height: 175px; }
+      .card strong { font-size: 1.15rem; }
+      .sub { font-size: 0.96rem; }
+      .cta-btn { width: 90%; font-size: 0.98rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-row">
+      <img src="images/toba-logo.jpg" alt="ٹوبہ ٹیک سنگھ مویشی مرکز لوگو" class="brand-logo-img" />
+      <h1>ٹوبہ ٹیک سنگھ مویشی مرکز</h1>
+    </div>
+    <p class="trust">کسانوں کا سب سے بڑا اور قابلِ اعتماد ڈیجیٹل نیٹ ورک</p>
+  </header>
+
+  <div class="ticker" aria-label="ٹوبہ ٹیک سنگھ اپ ڈیٹس">
+    <div class="ticker-track">
+      ٹوبہ ٹیک سنگھ مویشی مرکز اپ ڈیٹ: مقامی خرید و فروخت کے لیے واٹس ایپ اور فیس بک گروپ جوائن کریں • جدید ڈیری فارمنگ کورس کا فیس بک پیج کھل گیا ہے • ایمرجنسی ڈاکٹر اور الٹرا ساؤنڈ سہولت انشاءاللہ جلد آرہی ہے
+    </div>
+  </div>
+
+  <main>
+    <div id="notice" class="notice">انشاءاللہ جلد آرہا ہے — تیاری جاری ہے۔</div>
+
+    <div class="grid">
+      <a class="card wa featured" href="https://chat.whatsapp.com/GABRuljqqE55RBhVn2imV4?s=cl&p=a&iam=2" target="_blank" rel="noopener">
+        <div class="card-top">
+          <div class="icon-wrap" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </div>
+          <strong>واٹس ایپ گروپ (صرف ٹوبہ ٹیک سنگھ)</strong>
+        </div>
+        <div class="sub">ٹوبہ ٹیک سنگھ کے کسانوں اور بیوپاریوں کا براہِ راست گروپ</div>
+        <span class="cta-btn">گروپ جوائن کریں</span>
+      </a>
+
+      <a class="card wa featured" href="https://wa.me/923457161037?text=%D9%85%DB%8C%DA%BA%20%D9%B9%D9%88%D8%A8%DB%81%20%D9%B9%DB%8C%DA%A9%20%D8%B3%D9%86%DA%AF%DA%BE%20%D8%B3%DB%92%20%DB%81%DB%8C%DA%BA%20%D8%A7%D9%88%D8%B1%20%D8%AC%D8%A7%D9%86%D9%88%D8%B1%20%D8%AE%D8%B1%DB%8C%D8%AF%D9%88%20%D9%81%D8%B1%D9%88%D8%AE%D8%AA%20%DA%A9%D9%84%DB%8C%D8%A6%DB%92%20%D8%B1%D8%A7%D8%A8%D8%B7%DB%81%20%DA%A9%D8%B1%D9%86%D8%A7%20%DA%86%D8%A7%DB%81%D8%AA%D8%A7%20%DB%81%D9%88%DA%BA" target="_blank" rel="noopener">
+        <div class="card-top">
+          <div class="icon-wrap" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <strong>جانور خرید و فروخت — ٹوبہ ٹیک سنگھ کی مستند منڈی</strong>
+        </div>
+        <div class="sub">واٹس ایپ پر ٹوبہ ٹیک سنگھ کے حوالے کے ساتھ براہِ راست رابطہ</div>
+        <span class="cta-btn">واٹس ایپ پر رابطہ کریں</span>
+      </a>
+
+      <a class="card fb" href="intent://www.facebook.com/share/g/1GYgHwV6N1/#Intent;scheme=https;package=com.facebook.katana;S.browser_fallback_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2Fg%2F1GYgHwV6N1%2F;end">
+        <div class="card-top">
+          <div class="icon-wrap" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <strong>فیس بک گروپ</strong>
+        </div>
+        <div class="sub">صرف ٹوبہ ٹیک سنگھ</div>
+        <span class="cta-btn">گروپ کھولیں</span>
+      </a>
+
+      <a class="card fb" href="fb://facewebmodal/f?href=https://www.facebook.com/FSDMM">
+        <div class="card-top">
+          <div class="icon-wrap" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </div>
+          <strong>فیس بک پیج</strong>
+        </div>
+        <div class="sub">ٹوبہ ٹیک سنگھ اور فیصل آباد</div>
+        <span class="cta-btn">پیج کھولیں</span>
+      </a>
+
+      <a class="card yt" href="https://www.youtube.com/@fsdmuveshimarkaz" target="_blank" rel="noopener">
+        <div class="card-top">
+          <div class="icon-wrap" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <strong>یوٹیوب چینل</strong>
+        </div>
+        <div class="sub">ٹوبہ ٹیک سنگھ اور فیصل آباد</div>
+        <span class="cta-btn">چینل کھولیں</span>
+      </a>
+
+      <a class="card tt" href="https://www.tiktok.com/@fsdmuveshimarkaz" target="_blank" rel="noopener">
+        <div class="card-top">
+          <div class="icon-wrap" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </div>
+          <strong>ٹک ٹاک اکاؤنٹ</strong>
+        </div>
+        <div class="sub">ٹوبہ ٹیک سنگھ اور فیصل آباد</div>
+        <span class="cta-btn">اکاؤنٹ کھولیں</span>
+      </a>
+
+      <button type="button" class="card upcoming" onclick="showUpcoming('ایمرجنسی ڈاکٹر رابطہ اور الٹرا ساؤنڈ')">
+        <div class="card-top">
+          <div class="icon-wrap" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+          <strong>ایمرجنسی ڈاکٹر اور الٹرا ساؤنڈ</strong>
+        </div>
+        <div class="sub">تیاری جاری ہے</div>
+        <span class="cta-btn">انشاءاللہ جلد آرہا ہے</span>
+      </button>
+
+      <a class="card fb" href="intent://www.facebook.com/share/1FcQCWpkS8/#Intent;scheme=https;package=com.facebook.katana;S.browser_fallback_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1FcQCWpkS8%2F;end">
+        <div class="card-top">
+          <div class="icon-wrap" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <strong>جدید ڈیری فارمنگ مکمل کورس</strong>
+        </div>
+        <div class="sub">فیس بک پر کورس پیج دیکھیں</div>
+        <span class="cta-btn">کورس کھولیں</span>
+      </a>
+    </div>
+
+    <div class="box">
+      <h2>ٹوبہ ٹیک سنگھ مویشی مرکز</h2>
+      <p>آپ کا نیٹ ورک ہی فیصلہ کرتا ہے کہ آپ کس مقام پر ہوں گے۔ علاقہ کا نیٹ ورک جوائن کریں تمام پلیٹ فارمز پر۔</p>
+    </div>
+  </main>
+
+  <footer>ٹوبہ ٹیک سنگھ مویشی مرکز — ڈیجیٹل میڈیا نیٹ ورک</footer>
+
+  <script>
+    function showUpcoming(title) {
+      var box = document.getElementById("notice");
+      box.textContent = title + " — انشاءاللہ جلد آرہا ہے، تیاری جاری ہے۔";
+      box.style.display = "block";
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  </script>
+</body>
+</html>
