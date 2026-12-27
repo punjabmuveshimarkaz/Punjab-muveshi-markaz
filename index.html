@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>پنجاب مویشی مرکز — گوجرہ</title>
+  <title>گوجرہ مویشی مرکز</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     body { margin: 0; font-family: "Noto Nastaliq Urdu", serif; background: #f7f8f5; color: #14211b; line-height: 2.2; }
@@ -11,65 +11,99 @@
     header h1 { margin: 0; font-size: 1.9rem; }
     header p { margin: 4px 0 0; }
     main { max-width: 960px; margin: 20px auto; padding: 0 14px 30px; }
-    .box { background: #fff; border: 1px solid #d7e2da; border-right: 5px solid #15803d; border-radius: 12px; padding: 14px 18px; margin-bottom: 16px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 22px; }
-    .card { display: block; text-decoration: none; color: #14211b; background: #fff; border: 1px solid #d7e2da; border-radius: 12px; padding: 14px; }
-    .card strong { display: block; color: #14532d; font-size: 1.1rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .card { display: block; width: 100%; text-align: right; font-family: inherit; font-size: inherit; cursor: pointer; text-decoration: none; color: #14211b; background: #fff; border: 1px solid #d7e2da; border-radius: 12px; padding: 14px; }
+    .card strong { display: block; color: #14532d; font-size: 1.08rem; }
     .card span { display: inline-block; margin-top: 8px; padding: 2px 10px; border-radius: 999px; background: #dcfce7; color: #14532d; font-size: 0.85rem; }
-    footer { text-align: center; padding: 20px; color: #4b5e54; }
+    .card.disabled { opacity: 0.85; background: #f3f6f4; }
+    .card.disabled span { background: #e5e7eb; color: #374151; }
+    .notice { display: none; background: #fef3c7; border: 1px solid #f59e0b; color: #78350f; border-radius: 12px; padding: 12px 16px; margin-bottom: 18px; font-weight: 600; }
+    .box { background: #fff; border: 1px solid #d7e2da; border-right: 5px solid #15803d; border-radius: 12px; padding: 16px 18px; text-align: center; }
+    .box h2 { margin: 0 0 6px; color: #14532d; font-size: 1.3rem; }
+    .box p { margin: 0; }
+    footer { text-align: center; padding: 18px; color: #4b5e54; }
   </style>
 </head>
 <body>
   <header>
-    <h1>پنجاب مویشی مرکز — گوجرہ</h1>
+    <h1>گوجرہ مویشی مرکز</h1>
     <p>تحصیل گوجرہ • ضلع ٹوبہ ٹیک سنگھ • فیصل آباد ڈویژن</p>
   </header>
 
   <main>
-    <div class="box">
-      <h2>گوجرہ تحصیل کے تصدیق شدہ لنکس</h2>
-      <p>براہِ راست رابطہ نمبر: 03457161037</p>
-    </div>
+    <div id="notice" class="notice">یہ سہولت ابھی موجود نہیں ہے۔</div>
 
     <div class="grid">
+      <a class="card" href="https://chat.whatsapp.com/GjsCY5d4zW4520z8mugbRk" target="_blank" rel="noopener">
+        <strong>1. واٹس ایپ گروپ</strong>
+        <div>صرف گوجرہ</div>
+        <span>جوائن کریں</span>
+      </a>
+
+      <a class="card" href="intent://www.facebook.com/share/g/1Ek4PprNvQ/#Intent;scheme=https;package=com.facebook.katana;S.browser_fallback_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2Fg%2F1Ek4PprNvQ%2F;end">
+        <strong>2. فیس بک گروپ</strong>
+        <div>صرف گوجرہ</div>
+        <span>جوائن کریں</span>
+      </a>
+
       <a class="card" href="fb://facewebmodal/f?href=https://www.facebook.com/FSDMM">
-        <strong>فیس بک پیج</strong>
-        <div>FSDMM — ایپ میں کھولیں</div>
+        <strong>3. فیس بک پیج</strong>
+        <div>گوجرہ اور فیصل آباد</div>
         <span>کھولیں</span>
       </a>
-      <a class="card" href="intent://www.facebook.com/share/g/1Ek4PprNvQ/#Intent;scheme=https;package=com.facebook.katana;S.browser_fallback_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2Fg%2F1Ek4PprNvQ%2F;end">
-        <strong>فیس بک گروپ</strong>
-        <div>گوجرہ و فیصل آباد مویشی گروپ</div>
-        <span>جوائن کریں</span>
-      </a>
-      <a class="card" href="https://chat.whatsapp.com/GjsCY5d4zW4520z8mugbRk" target="_blank" rel="noopener">
-        <strong>واٹس ایپ گروپ</strong>
-        <div>براہِ راست گروپ جوائن کریں</div>
-        <span>جوائن کریں</span>
-      </a>
+
       <a class="card" href="https://www.youtube.com/@fsdmuveshimarkaz" target="_blank" rel="noopener">
-        <strong>یوٹیوب چینل</strong>
-        <div>@fsdmuveshimarkaz</div>
+        <strong>4. یوٹیوب چینل</strong>
+        <div>گوجرہ اور فیصل آباد</div>
         <span>سبسکرائب کریں</span>
       </a>
-      <a class="card" href="https://linktr.ee/Punjabmuveshimarkaz" target="_blank" rel="noopener">
-        <strong>لنک ٹری / ڈائریکٹری</strong>
-        <div>تمام گروپس کا مرکزی لنک</div>
+
+      <a class="card" href="https://www.tiktok.com/@fsdmuveshimarkaz" target="_blank" rel="noopener">
+        <strong>5. ٹک ٹاک اکاؤنٹ</strong>
+        <div>گوجرہ اور فیصل آباد</div>
         <span>کھولیں</span>
       </a>
-      <a class="card" href="https://wa.me/923457161037" target="_blank" rel="noopener">
-        <strong>سیلز و رابطہ واٹس ایپ</strong>
-        <div>03457161037</div>
+
+      <a class="card" href="https://wa.me/923457161037?text=%D9%85%DB%8C%DA%BA%20%DA%AF%D9%88%D8%AC%D8%B1%DB%81%20%D8%B3%DB%92%20%DB%81%D9%88%DA%BA%20%D8%A7%D9%88%D8%B1%20%D8%AC%D8%A7%D9%86%D9%88%D8%B1%20%D8%AE%D8%B1%DB%8C%D8%AF%D9%88%20%D9%81%D8%B1%D9%88%D8%AE%D8%AA%20%DA%A9%D9%84%DB%8C%D8%A6%DB%92%20%D8%B1%D8%A7%D8%A8%D8%B7%DB%81%20%DA%A9%D8%B1%D9%86%D8%A7%20%DA%86%D8%A7%DB%81%D8%AA%D8%A7%20%DB%81%D9%88%DA%BA" target="_blank" rel="noopener">
+        <strong>6. جانور خریدو فروخت رابطہ واٹس ایپ</strong>
+        <div>گوجرہ کے حوالے کے ساتھ براہِ راست رابطہ</div>
         <span>رابطہ کریں</span>
       </a>
+
+      <button type="button" class="card disabled" onclick="showUnavailable('ایمرجنسی ڈاکٹر رابطہ اور الٹرا ساؤنڈ واٹس ایپ')">
+        <strong>7. ایمرجنسی ڈاکٹر رابطہ اور الٹرا ساؤنڈ واٹس ایپ</strong>
+        <div>یہ سہولت ابھی موجود نہیں ہے</div>
+        <span>جلد آرہا ہے</span>
+      </button>
+
+      <button type="button" class="card disabled" onclick="showUnavailable('منڈی سے جانور خریدنے میں مدد')">
+        <strong>8. منڈی سے جانور خریدنے میں مدد — واٹس ایپ رابطہ</strong>
+        <div>یہ سہولت ابھی موجود نہیں ہے</div>
+        <span>جلد آرہا ہے</span>
+      </button>
+
+      <button type="button" class="card disabled" onclick="showUnavailable('جدید ڈیری فارمنگ مکمل کورس')">
+        <strong>9. جدید ڈیری فارمنگ مکمل کورس</strong>
+        <div>یہ سہولت ابھی موجود نہیں ہے</div>
+        <span>جلد آرہا ہے</span>
+      </button>
     </div>
 
     <div class="box">
-      <h2>پنجاب کے 10 ڈویژنز</h2>
-      <p>فیصل آباد • لاہور • ملتان • ساہیوال • سرگودھا • بہاولپور • ڈیرہ غازی خان • راولپنڈی • گوجرانوالہ • پنجاب رابطہ مرکز</p>
+      <h2>گوجرہ مویشی مرکز</h2>
+      <p>آپ کا نیٹ ورک ہی فیصلہ کرتا ہے کہ آپ کس مقام پر ہوں گے۔ علاقہ کا نیٹ ورک جوائن کریں سبھی پلیٹ فارم پر۔</p>
     </div>
   </main>
 
-  <footer>پنجاب مویشی مرکز — ڈیجیٹل میڈیا نیٹ ورک</footer>
+  <footer>گوجرہ مویشی مرکز — ڈیجیٹل میڈیا نیٹ ورک</footer>
+
+  <script>
+    function showUnavailable(title) {
+      var box = document.getElementById("notice");
+      box.textContent = title + " — یہ سہولت ابھی موجود نہیں ہے۔";
+      box.style.display = "block";
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  </script>
 </body>
 </html>
