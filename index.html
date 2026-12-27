@@ -4,21 +4,21 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>گوجرہ مویشی مرکز</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@600;700&family=Noto+Nastaliq+Urdu:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Gulzar&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif;
+      font-family: "Noto Nastaliq Urdu", "Gulzar", serif;
       background: #eef4ef;
       color: #13221a;
-      line-height: 2.15;
+      line-height: 2.35;
     }
 
     header {
       background: linear-gradient(135deg, #0d3b20, #15803d);
       color: #fff;
-      padding: 24px 16px;
+      padding: 26px 16px;
       text-align: center;
       box-shadow: 0 6px 18px rgba(13, 59, 32, 0.25);
     }
@@ -26,29 +26,42 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 12px;
     }
     .brand-logo {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.16);
       display: grid;
       place-items: center;
       flex-shrink: 0;
     }
-    header h1 { margin: 0; font-size: 2rem; font-weight: 700; }
-    .trust { margin: 6px 0 0; font-size: 1.05rem; font-weight: 600; color: #dcfce7; }
+    header h1 {
+      margin: 0;
+      font-family: "Noto Nastaliq Urdu", "Gulzar", serif;
+      font-size: 2.15rem;
+      font-weight: 700;
+      line-height: 2.1;
+    }
+    .trust {
+      margin: 6px 0 0;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: #dcfce7;
+      line-height: 2.2;
+    }
 
     .ticker {
       background: #14532d;
       color: #ffffff;
       padding: 8px 14px;
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 600;
       overflow: hidden;
       white-space: nowrap;
       border-bottom: 3px solid #86efac;
+      line-height: 2.2;
     }
     .ticker-track {
       display: inline-block;
@@ -80,8 +93,8 @@
       align-items: center;
       text-align: center;
       width: 100%;
-      min-height: 170px;
-      font-family: inherit;
+      min-height: 185px;
+      font-family: "Noto Nastaliq Urdu", "Gulzar", serif;
       cursor: pointer;
       text-decoration: none;
       color: #13221a;
@@ -100,7 +113,7 @@
 
     .card.featured {
       grid-column: 1 / -1;
-      min-height: 148px;
+      min-height: 160px;
       background: #f6fdf8;
       border-width: 2.5px;
     }
@@ -112,8 +125,8 @@
       gap: 6px;
     }
     .icon-wrap {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
       display: grid;
       place-items: center;
@@ -122,29 +135,30 @@
     }
     .card strong {
       display: block;
-      font-size: 1.25rem;
+      font-size: 1.28rem;
       font-weight: 700;
       color: #14532d;
-      line-height: 1.85;
+      line-height: 2.15;
     }
     .sub {
       font-size: 1.02rem;
       font-weight: 600;
       color: #334a3d;
       margin: 2px 0 12px;
+      line-height: 2.1;
     }
 
     .cta-btn {
       display: inline-block;
       width: 88%;
       max-width: 420px;
-      padding: 8px 14px;
+      padding: 6px 14px 10px;
       border-radius: 12px;
       background: #15803d;
       color: #ffffff;
       font-size: 1.05rem;
       font-weight: 700;
-      line-height: 1.6;
+      line-height: 2;
     }
 
     .wa { border-top-color: #16a34a; }
@@ -186,6 +200,7 @@
       font-size: 1.08rem;
       font-weight: 700;
       text-align: center;
+      line-height: 2.2;
     }
 
     .box {
@@ -193,26 +208,27 @@
       border: 2px solid #cfe2d5;
       border-right: 6px solid #15803d;
       border-radius: 16px;
-      padding: 18px 20px;
+      padding: 20px;
       text-align: center;
       box-shadow: 0 6px 16px rgba(19, 34, 26, 0.06);
     }
-    .box h2 { margin: 0 0 6px; color: #14532d; font-size: 1.45rem; font-weight: 700; }
-    .box p { margin: 0; font-size: 1.08rem; font-weight: 600; color: #24382d; }
+    .box h2 { margin: 0 0 6px; color: #14532d; font-size: 1.5rem; font-weight: 700; line-height: 2.1; }
+    .box p { margin: 0; font-size: 1.1rem; font-weight: 600; color: #24382d; line-height: 2.3; }
 
     footer {
       text-align: center;
       padding: 18px;
       color: #4b5e54;
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 600;
+      line-height: 2.2;
     }
 
     @media (max-width: 520px) {
       .grid { gap: 10px; }
-      .card { padding: 14px 8px; min-height: 165px; }
-      .card strong { font-size: 1.12rem; }
-      .sub { font-size: 0.94rem; }
+      .card { padding: 14px 8px; min-height: 175px; }
+      .card strong { font-size: 1.15rem; }
+      .sub { font-size: 0.96rem; }
       .cta-btn { width: 90%; font-size: 0.98rem; }
     }
   </style>
