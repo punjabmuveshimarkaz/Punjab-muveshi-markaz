@@ -258,39 +258,41 @@
       }
     };
 
-    function openFacebookSmart(url, e) {
-      if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return;
-      e.preventDefault();
-      const encoded = encodeURIComponent(url);
-      if (/Android/i.test(navigator.userAgent)) {
-        window.location.href = `intent://facewebmodal/f?href=${encoded}#Intent;scheme=fb;package=com.facebook.katana;S.browser_fallback_url=${encoded};end`;
-      } else {
-        window.location.href = `fb://facewebmodal/f?href=${encoded}`;
-        setTimeout(() => { window.location.href = url; }, 900);
+    function openTarget(href, kind, e) {
+      if (!href) return;
+      if (e) e.preventDefault();
+      if (kind === "internal") {
+        window.location.assign(href);
+        return;
       }
+      if (kind === "fb") {
+        // Mobile OS app-link handoff: prefer direct https in new tab so share/g links don't get dropped by intent blockers
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        if (isMobile && /facebook\.com\/groups\/\d+/i.test(href)) {
+          const groupId = href.match(/groups\/(\d+)/i)[1];
+          const appUrl = `fb://group/${groupId}`;
+          window.location.href = appUrl;
+          setTimeout(() => { window.open(href, "_blank", "noopener,noreferrer"); }, 700);
+          return;
+        }
+        window.open(href, "_blank", "noopener,noreferrer");
+        return;
+      }
+      window.open(href, "_blank", "noopener,noreferrer");
     }
 
     function bindClickablePanels() {
       document.querySelectorAll(".panel[data-href]").forEach(panel => {
-        panel.addEventListener("click", (e) => {
-          const href = panel.getAttribute("data-href");
-          const isFb = panel.getAttribute("data-fb") === "1";
-          const isExternal = panel.getAttribute("data-ext") === "1";
-          if (!href) return;
-          if (isFb) {
-            openFacebookSmart(href, e);
-            return;
-          }
-          if (isExternal) {
-            window.open(href, "_blank", "noopener,noreferrer");
-          } else {
-            window.location.href = href;
-          }
-        });
-      });
-
-      document.querySelectorAll("a[data-fb='1']").forEach(a => {
-        a.addEventListener("click", (e) => openFacebookSmart(a.href, e));
+        const href = panel.getAttribute("data-href");
+        const kind = panel.getAttribute("data-kind") || "external";
+        panel.addEventListener("click", (e) => openTarget(href, kind, e));
+        const anchor = panel.querySelector("a.btn");
+        if (anchor) {
+          anchor.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openTarget(href, kind, e);
+          });
+        }
       });
     }
 
@@ -305,80 +307,78 @@
 
     if (dKey && DATA[dKey] && tKey) {
       const dist = DATA[dKey];
-      const t = dist.tehsils.find(item => item.id === tKey);
-      if (t) {
-        const waMsg = encodeURIComponent(`السلام علیکم، مجھے ${t.name} (${dist.name}) میں جانور خرید و فروخت کے حوالے سے رابطہ کرنا ہے۔`);
-        titleEl.textContent = t.name;
-        guideEl.textContent = `${dist.name} — ${t.short} کے تمام گروپس اور پیجز جوائن کرنے کے لیے کسی بھی ڈبے پر کلک کریں`;
-        navEl.innerHTML = `<a class="back-btn" href="?district=${dKey}">← واپس ${dist.name}</a>`;
-        contentEl.innerHTML = `
-          <div class="panel panel-green" data-href="${t.wa}" data-ext="1">
-            <div class="icon-circle">💬</div>
-            <h2>واٹس ایپ گروپ (صرف ${t.short})</h2>
-            <p>${t.short} کے کسانوں اور بیوپاریوں کا براہِ راست گروپ</p>
-            <a class="btn btn-green" href="${t.wa}" target="_blank" rel="noopener noreferrer">گروپ جوائن کریں</a>
-          </div>
+      const t = dist.tehsils.find(item => item.id === tKey) || dist.tehsils[0];
+      const waMsg = encodeURIComponent(`السلام علیکم، مجھے ${t.name} (${dist.name}) میں جانور خرید و فروخت کے حوالے سے رابطہ کرنا ہے۔`);
+      titleEl.textContent = t.name;
+      guideEl.textContent = `${dist.name} — ${t.short} کے تمام گروپس اور پیجز جوائن کرنے کے لیے کسی بھی ڈبے پر کلک کریں`;
+      navEl.innerHTML = `<a class="back-btn" href="?district=${dKey}">← واپس ${dist.name}</a>`;
+      contentEl.innerHTML = `
+        <div class="panel panel-green" data-href="${t.wa}" data-kind="external">
+          <div class="icon-circle">💬</div>
+          <h2>واٹس ایپ گروپ (صرف ${t.short})</h2>
+          <p>${t.short} کے کسانوں اور بیوپاریوں کا براہِ راست گروپ</p>
+          <a class="btn btn-green" href="${t.wa}" target="_blank" rel="noopener noreferrer">گروپ جوائن کریں</a>
+        </div>
 
-          <div class="panel panel-green" data-href="https://wa.me/${SHARED.waPhone}?text=${waMsg}" data-ext="1">
-            <div class="icon-circle">📞</div>
-            <h2>جانور خرید و فروخت — ${t.short} کی مستند منڈی</h2>
-            <p>واٹس ایپ پر ${t.short} کے حوالے سے براہِ راست رابطہ</p>
-            <a class="btn btn-green" href="https://wa.me/${SHARED.waPhone}?text=${waMsg}" target="_blank" rel="noopener noreferrer">واٹس ایپ پر رابطہ کریں</a>
-          </div>
+        <div class="panel panel-green" data-href="https://wa.me/${SHARED.waPhone}?text=${waMsg}" data-kind="external">
+          <div class="icon-circle">📞</div>
+          <h2>جانور خرید و فروخت — ${t.short} کی مستند منڈی</h2>
+          <p>واٹس ایپ پر ${t.short} کے حوالے سے براہِ راست رابطہ</p>
+          <a class="btn btn-green" href="https://wa.me/${SHARED.waPhone}?text=${waMsg}" target="_blank" rel="noopener noreferrer">واٹس ایپ پر رابطہ کریں</a>
+        </div>
 
-          <div class="list-grid">
-            <div class="panel panel-blue" data-href="${SHARED.fbPage}" data-fb="1">
-              <div class="icon-circle">f</div>
-              <h2>فیس بک پیج</h2>
-              <p>${t.short} اور فیصل آباد</p>
-              <a class="btn btn-blue" href="${SHARED.fbPage}" data-fb="1">پیج کھولیں</a>
-            </div>
-            <div class="panel panel-blue" data-href="${t.fb}" data-fb="1">
-              <div class="icon-circle">👥</div>
-              <h2>فیس بک گروپ</h2>
-              <p>صرف ${t.short}</p>
-              <a class="btn btn-blue" href="${t.fb}" data-fb="1">گروپ کھولیں</a>
-            </div>
-            <div class="panel panel-dark" data-href="${SHARED.ttDivision}" data-ext="1">
-              <div class="icon-circle">♪</div>
-              <h2>ٹک ٹاک اکاؤنٹ</h2>
-              <p>${t.short} اور فیصل آباد</p>
-              <a class="btn btn-dark" href="${SHARED.ttDivision}" target="_blank" rel="noopener noreferrer">اکاؤنٹ کھولیں</a>
-            </div>
-            <div class="panel panel-red" data-href="${SHARED.ytDivision}" data-ext="1">
-              <div class="icon-circle">▶</div>
-              <h2>یوٹیوب چینل</h2>
-              <p>${t.short} اور فیصل آباد</p>
-              <a class="btn btn-red" href="${SHARED.ytDivision}" target="_blank" rel="noopener noreferrer">چینل کھولیں</a>
-            </div>
-            <div class="panel panel-blue" data-href="${SHARED.courseUrl}" data-fb="1">
-              <div class="icon-circle">📘</div>
-              <h2>جدید ڈیری فارمنگ مکمل کورس</h2>
-              <p>فیس بک پر کورس پیج دیکھیں</p>
-              <a class="btn btn-blue" href="${SHARED.courseUrl}" data-fb="1">کورس کھولیں</a>
-            </div>
-            <div class="panel panel-muted">
-              <div class="icon-circle">+</div>
-              <h2>ایمرجنسی ڈاکٹر اور الٹراساؤنڈ</h2>
-              <p>تیاری جاری ہے</p>
-              <span class="btn btn-muted">انشاء اللہ جلد آرہا ہے</span>
-            </div>
+        <div class="list-grid">
+          <div class="panel panel-blue" data-href="${SHARED.fbPage}" data-kind="fb">
+            <div class="icon-circle">f</div>
+            <h2>فیس بک پیج</h2>
+            <p>${t.short} اور فیصل آباد</p>
+            <a class="btn btn-blue" href="${SHARED.fbPage}" target="_blank" rel="noopener noreferrer">پیج کھولیں</a>
           </div>
+          <div class="panel panel-blue" data-href="${t.fb}" data-kind="fb">
+            <div class="icon-circle">👥</div>
+            <h2>فیس بک گروپ</h2>
+            <p>صرف ${t.short}</p>
+            <a class="btn btn-blue" href="${t.fb}" target="_blank" rel="noopener noreferrer">گروپ کھولیں</a>
+          </div>
+          <div class="panel panel-dark" data-href="${SHARED.ttDivision}" data-kind="external">
+            <div class="icon-circle">♪</div>
+            <h2>ٹک ٹاک اکاؤنٹ</h2>
+            <p>${t.short} اور فیصل آباد</p>
+            <a class="btn btn-dark" href="${SHARED.ttDivision}" target="_blank" rel="noopener noreferrer">اکاؤنٹ کھولیں</a>
+          </div>
+          <div class="panel panel-red" data-href="${SHARED.ytDivision}" data-kind="external">
+            <div class="icon-circle">▶</div>
+            <h2>یوٹیوب چینل</h2>
+            <p>${t.short} اور فیصل آباد</p>
+            <a class="btn btn-red" href="${SHARED.ytDivision}" target="_blank" rel="noopener noreferrer">چینل کھولیں</a>
+          </div>
+          <div class="panel panel-blue" data-href="${SHARED.courseUrl}" data-kind="fb">
+            <div class="icon-circle">📘</div>
+            <h2>جدید ڈیری فارمنگ مکمل کورس</h2>
+            <p>فیس بک پر کورس پیج دیکھیں</p>
+            <a class="btn btn-blue" href="${SHARED.courseUrl}" target="_blank" rel="noopener noreferrer">کورس کھولیں</a>
+          </div>
+          <div class="panel panel-muted">
+            <div class="icon-circle">+</div>
+            <h2>ایمرجنسی ڈاکٹر اور الٹراساؤنڈ</h2>
+            <p>تیاری جاری ہے</p>
+            <span class="btn btn-muted">انشاء اللہ جلد آرہا ہے</span>
+          </div>
+        </div>
 
-          <div class="footer-card">
-            <h3>${t.name}</h3>
-            <p>آپ کا نیٹ ورک ہی فیصلہ کرتا ہے کہ آپ کس مقام پر ہوں گے۔ علاقہ کا نیٹ ورک جوائن کریں تمام پلیٹ فارمز پر۔</p>
-          </div>
-          <div class="footer-note">${t.name} — ڈیجیٹل میڈیا نیٹ ورک</div>
-        `;
-      }
+        <div class="footer-card">
+          <h3>${t.name}</h3>
+          <p>آپ کا نیٹ ورک ہی فیصلہ کرتا ہے کہ آپ کس مقام پر ہوں گے۔ علاقہ کا نیٹ ورک جوائن کریں تمام پلیٹ فارمز پر۔</p>
+        </div>
+        <div class="footer-note">${t.name} — ڈیجیٹل میڈیا نیٹ ورک</div>
+      `;
     } else if (dKey && DATA[dKey]) {
       const dist = DATA[dKey];
       titleEl.textContent = dist.name;
       guideEl.textContent = `${dist.name} کی تحصیل چننے کے لیے کسی بھی ڈبے پر کلک کریں`;
       navEl.innerHTML = `<a class="back-btn" href="faisalabad-division.html">← واپس فیصل آباد ڈویژن</a>`;
       contentEl.innerHTML = `<div class="list-grid">` + dist.tehsils.map(t => `
-        <div class="panel ${dist.theme}" data-href="?district=${dKey}&tehsil=${t.id}">
+        <div class="panel ${dist.theme}" data-href="?district=${dKey}&tehsil=${t.id}" data-kind="internal">
           <div class="icon-circle">${dist.icon}</div>
           <h2>${t.name}</h2>
           <p>${dist.name}</p>
@@ -388,7 +388,7 @@
     } else {
       guideEl.textContent = "اپنے متعلقہ ضلع پر کلک کر کے اپنی تحصیل جوائن کریں";
       contentEl.innerHTML = `<div class="list-grid">` + Object.entries(DATA).map(([key, dist]) => `
-        <div class="panel ${dist.theme}" data-href="?district=${key}">
+        <div class="panel ${dist.theme}" data-href="?district=${key}" data-kind="internal">
           <div class="icon-circle">${dist.icon}</div>
           <h2>${dist.name}</h2>
           <p>${dist.tehsils.length} تحصیلیں — کلک کر کے کھولیں</p>
