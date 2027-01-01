@@ -146,4 +146,268 @@
       line-height: 1.35;
       color: #0f291a;
     }
-    .
+    .panel p {
+      margin: 0 0 5px;
+      font-size: 0.72rem;
+      line-height: 1.3;
+      color: #374151;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 4px 6px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.78rem;
+      line-height: 1.35;
+      color: #fff;
+    }
+    .btn-green { background: #15803d; }
+    .btn-blue { background: #1d4ed8; }
+    .btn-teal { background: #0f766e; }
+    .btn-amber { background: #b45309; }
+    .btn-dark { background: #111827; }
+    .btn-red { background: #dc2626; }
+    .btn-muted { background: #475569; pointer-events: none; }
+
+    .footer-card {
+      background: #fff;
+      border-radius: 9px;
+      padding: 8px;
+      margin-top: 7px;
+      text-align: center;
+      border-right: 4px solid #15803d;
+    }
+    .footer-card h3 { margin: 0 0 2px; color: #0b3b1e; font-size: 0.96rem; line-height: 1.35; }
+    .footer-card p { margin: 0; font-size: 0.76rem; line-height: 1.35; }
+    .footer-note {
+      text-align: center;
+      color: #4b5563;
+      font-size: 0.74rem;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-row">
+      <img class="brand-logo" src="./pir-mahal-logo.jpg" alt="پنجاب مویشی مرکز لوگو" onerror="this.outerHTML='<div class=&quot;brand-logo&quot; style=&quot;display:grid;place-items:center;font-size:0.9rem;&quot;>🐄</div>'" />
+      <h1 id="page-title">فیصل آباد ڈویژن مویشی مرکز</h1>
+    </div>
+    <div class="sub" id="page-sub">کسانوں کا سب سے بڑا اور قابل اعتماد ڈیجیٹل نیٹ ورک</div>
+  </header>
+
+  <div class="ticker-wrap">
+    <div class="ticker-track" id="ticker-bar">اپنے علاقہ کے ڈیری فارمر بیوپاری سے جڑنے خرید و فروخت اور ریٹس کی اپڈیٹ کے لیے تمام پلیٹ فارم جوائن کرنا ضروری ہے۔</div>
+  </div>
+
+  <div class="guide-banner" id="guide-banner">اپنے متعلقہ ضلع پر کلک کر کے اپنی تحصیل جوائن کریں</div>
+
+  <main class="wrap">
+    <div id="nav-top"></div>
+    <section id="content"></section>
+  </main>
+
+  <script>
+    const SHARED = {
+      waPhone: "923457161037",
+      fbPage: "https://www.facebook.com/share/1FUHt3Laim/",
+      courseUrl: "https://www.facebook.com/share/1FUHt3Laim/",
+      ttDivision: "https://www.tiktok.com/@fsdmuveshimarkaz",
+      ytDivision: "https://www.youtube.com/@fsdmuveshimarkaz",
+      ttPunjab: "https://www.tiktok.com/@punjabmuveshimarkaz"
+    };
+
+    const DATA = {
+      tts: {
+        name: "ضلع ٹوبہ ٹیک سنگھ",
+        theme: "panel-green",
+        btn: "btn-green",
+        icon: "🏛",
+        tehsils: [
+          { id: "ttsingh", short: "ٹوبہ ٹیک سنگھ", name: "ٹوبہ ٹیک سنگھ مویشی مرکز", fb: "https://www.facebook.com/share/g/1KQZmbW3nq/", wa: "https://chat.whatsapp.com/GABRuljqqE55RBhVn2imV4" },
+          { id: "gojra", short: "گوجرہ", name: "گوجرہ مویشی مرکز", fb: "https://www.facebook.com/share/g/18yzraR4ZG/", wa: "https://chat.whatsapp.com/GjsCY5d4zW4520z8mugbRk" },
+          { id: "pirmahal", short: "پیر محل", name: "پیر محل مویشی مرکز", fb: "https://www.facebook.com/share/g/1CrBDgFpWH/", wa: "https://chat.whatsapp.com/JOwkByJueZlBTLfVfrHYz3" },
+          { id: "kamalia", short: "کمالیہ", name: "کمالیہ مویشی منڈی", fb: "https://www.facebook.com/share/g/1Ji9B4v1eZ/", wa: "https://chat.whatsapp.com/LSIRcjvaVsr2924dPDW6Mh" }
+        ]
+      },
+      fsd: {
+        name: "ضلع فیصل آباد",
+        theme: "panel-blue",
+        btn: "btn-blue",
+        icon: "◈",
+        tehsils: [
+          { id: "fsdcity", short: "فیصل آباد", name: "فیصل آباد مویشی مرکز", fb: "https://www.facebook.com/share/g/1FUTNAgMLP/", wa: "https://chat.whatsapp.com/LWqBJP5TCYOFTtQx7cGZc2" },
+          { id: "jaranwala", short: "جڑانوالا", name: "جڑانوالا مویشی مرکز", fb: "https://www.facebook.com/groups/4773940392890236/", wa: "https://chat.whatsapp.com/IeNSORGDl7d5zg4076VQWF" },
+          { id: "tandlianwala", short: "تاندلیانوالا", name: "تاندلیانوالا مویشی مرکز", fb: "https://www.facebook.com/groups/1460350248921097/", wa: "https://chat.whatsapp.com/E3CuzGTxyJbBj1ttoOHjLn" },
+          { id: "samundri", short: "سمندری", name: "سمندری مویشی مرکز", fb: "https://www.facebook.com/groups/2581849582224966/", wa: "https://chat.whatsapp.com/LxRRxFaX2562p1IQYP3PvG" },
+          { id: "chakjhumra", short: "چک جھمرہ", name: "چک جھمرہ مویشی مرکز", fb: "https://www.facebook.com/groups/2067191310624998/", wa: "https://chat.whatsapp.com/FyM6GSGvGvn9ouEiAYCvQ7" }
+        ]
+      },
+      jhang: {
+        name: "ضلع جھنگ",
+        theme: "panel-teal",
+        btn: "btn-teal",
+        icon: "❖",
+        tehsils: [
+          { id: "jhangcity", short: "جھنگ", name: "جھنگ مویشی مرکز", fb: "https://www.facebook.com/groups/1186271420501245/", wa: "https://chat.whatsapp.com/CzWjFH7RICx28nHH7F176w" },
+          { id: "shorkot", short: "شور کوٹ", name: "شور کوٹ مویشی مرکز", fb: "https://www.facebook.com/share/g/1Fpn9aphAn/", wa: "https://chat.whatsapp.com/DzzQSdPTQmSGWv3o3gjHfa" },
+          { id: "ahmadpur", short: "احمد پور سیال", name: "احمد پور سیال مویشی مرکز", fb: "https://www.facebook.com/share/g/1LRLS97LmK/", wa: "https://chat.whatsapp.com/BuBHgM652PzEYz1nw2c6cJ" },
+          { id: "atharahazari", short: "اٹھارہ ہزاری", name: "اٹھارہ ہزاری مویشی مرکز", fb: "https://www.facebook.com/share/g/1FJ61NVLGM/", wa: "https://chat.whatsapp.com/Ek7AkI4mEkTD4rfr5nbfq0" }
+        ]
+      },
+      chiniot: {
+        name: "ضلع چنیوٹ",
+        theme: "panel-amber",
+        btn: "btn-amber",
+        icon: "✦",
+        tehsils: [
+          { id: "chiniotcity", short: "چنیوٹ", name: "چنیوٹ مویشی مرکز", fb: "https://www.facebook.com/share/g/1EVDpCpara/", wa: "https://chat.whatsapp.com/ICbLq2aKU2mGUZWKw6emiB" },
+          { id: "bhawana", short: "بھوانہ", name: "بھوانہ مویشی مرکز", fb: "https://www.facebook.com/share/g/1ECVMKu7vG/", wa: "https://chat.whatsapp.com/EfqJGfvrB3t6z4UdO8GLop" },
+          { id: "lalian", short: "لالیاں", name: "لالیاں مویشی مرکز", fb: "https://www.facebook.com/share/g/1DTH2Q7mNQ/", wa: "https://chat.whatsapp.com/FGT4hderBzq5CUtqNiHvnF" }
+        ]
+      }
+    };
+
+    function openTarget(href, kind, e) {
+      if (!href) return;
+      if (e) e.preventDefault();
+      if (kind === "internal") {
+        window.location.assign(href);
+        return;
+      }
+      if (kind === "fb") {
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        if (isMobile && /facebook\.com\/groups\/\d+/i.test(href)) {
+          const groupId = href.match(/groups\/(\d+)/i)[1];
+          window.location.href = `fb://group/${groupId}`;
+          setTimeout(() => { window.open(href, "_blank", "noopener,noreferrer"); }, 700);
+          return;
+        }
+        window.open(href, "_blank", "noopener,noreferrer");
+        return;
+      }
+      window.open(href, "_blank", "noopener,noreferrer");
+    }
+
+    function bindClickablePanels() {
+      document.querySelectorAll(".panel[data-href]").forEach(panel => {
+        const href = panel.getAttribute("data-href");
+        const kind = panel.getAttribute("data-kind") || "external";
+        panel.addEventListener("click", (e) => openTarget(href, kind, e));
+        const anchor = panel.querySelector("a.btn");
+        if (anchor) {
+          anchor.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openTarget(href, kind, e);
+          });
+        }
+      });
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const dKey = params.get("district");
+    const tKey = params.get("tehsil");
+
+    const titleEl = document.getElementById("page-title");
+    const guideEl = document.getElementById("guide-banner");
+    const navEl = document.getElementById("nav-top");
+    const contentEl = document.getElementById("content");
+
+    if (dKey && DATA[dKey] && tKey) {
+      const dist = DATA[dKey];
+      const t = dist.tehsils.find(item => item.id === tKey) || dist.tehsils[0];
+      const waMsg = encodeURIComponent(`السلام علیکم، مجھے ${t.name} (${dist.name}) میں جانور خرید و فروخت کے حوالے سے رابطہ کرنا ہے۔`);
+      titleEl.textContent = t.name;
+      guideEl.textContent = `${dist.name} — ${t.short} کے تمام گروپس اور پیجز جوائن کرنے کے لیے کسی بھی ڈبے پر کلک کریں`;
+      navEl.innerHTML = `<a class="back-btn" href="?district=${dKey}">← واپس ${dist.name}</a>`;
+      contentEl.innerHTML = `
+        <div class="panel panel-green" data-href="${t.wa}" data-kind="external">
+          <div class="icon-circle">◉</div>
+          <h2>واٹس ایپ گروپ (صرف ${t.short})</h2>
+          <p>${t.short} کے کسانوں اور بیوپاریوں کا براہِ راست گروپ</p>
+          <a class="btn btn-green" href="${t.wa}" target="_blank" rel="noopener noreferrer">گروپ جوائن کریں</a>
+        </div>
+
+        <div class="panel panel-green" data-href="https://wa.me/${SHARED.waPhone}?text=${waMsg}" data-kind="external">
+          <div class="icon-circle">☎</div>
+          <h2>جانور خرید و فروخت — ${t.short} کی مستند منڈی</h2>
+          <p>واٹس ایپ پر ${t.short} کے حوالے سے براہِ راست رابطہ</p>
+          <a class="btn btn-green" href="https://wa.me/${SHARED.waPhone}?text=${waMsg}" target="_blank" rel="noopener noreferrer">واٹس ایپ پر رابطہ کریں</a>
+        </div>
+
+        <div class="list-grid">
+          <div class="panel panel-blue" data-href="${SHARED.fbPage}" data-kind="fb">
+            <div class="icon-circle">f</div>
+            <h2>فیس بک پیج</h2>
+            <p>${t.short} اور فیصل آباد</p>
+            <a class="btn btn-blue" href="${SHARED.fbPage}" target="_blank" rel="noopener noreferrer">پیج کھولیں</a>
+          </div>
+          <div class="panel panel-blue" data-href="${t.fb}" data-kind="fb">
+            <div class="icon-circle">❖</div>
+            <h2>فیس بک گروپ</h2>
+            <p>صرف ${t.short}</p>
+            <a class="btn btn-blue" href="${t.fb}" target="_blank" rel="noopener noreferrer">گروپ کھولیں</a>
+          </div>
+          <div class="panel panel-dark" data-href="${SHARED.ttDivision}" data-kind="external">
+            <div class="icon-circle">♪</div>
+            <h2>ٹک ٹاک اکاؤنٹ</h2>
+            <p>${t.short} اور فیصل آباد</p>
+            <a class="btn btn-dark" href="${SHARED.ttDivision}" target="_blank" rel="noopener noreferrer">اکاؤنٹ کھولیں</a>
+          </div>
+          <div class="panel panel-red" data-href="${SHARED.ytDivision}" data-kind="external">
+            <div class="icon-circle">▶</div>
+            <h2>یوٹیوب چینل</h2>
+            <p>${t.short} اور فیصل آباد</p>
+            <a class="btn btn-red" href="${SHARED.ytDivision}" target="_blank" rel="noopener noreferrer">چینل کھولیں</a>
+          </div>
+          <div class="panel panel-blue" data-href="${SHARED.courseUrl}" data-kind="fb">
+            <div class="icon-circle">▤</div>
+            <h2>ڈیری فارمنگ کورس</h2>
+            <p>فیس بک پر کورس پیج دیکھیں</p>
+            <a class="btn btn-blue" href="${SHARED.courseUrl}" target="_blank" rel="noopener noreferrer">کورس کھولیں</a>
+          </div>
+          <div class="panel panel-muted">
+            <div class="icon-circle">+</div>
+            <h2>ایمرجنسی ڈاکٹر</h2>
+            <p>الٹراساؤنڈ و علاج (جلد آرہا ہے)</p>
+            <span class="btn btn-muted">انشاء اللہ جلد</span>
+          </div>
+        </div>
+
+        <div class="footer-card">
+          <h3>${t.name}</h3>
+          <p>آپ کا نیٹ ورک ہی فیصلہ کرتا ہے کہ آپ کس مقام پر ہوں گے۔ علاقہ کا نیٹ ورک جوائن کریں تمام پلیٹ فارمز پر۔</p>
+        </div>
+        <div class="footer-note">${t.name} — ڈیجیٹل میڈیا نیٹ ورک</div>
+      `;
+    } else if (dKey && DATA[dKey]) {
+      const dist = DATA[dKey];
+      titleEl.textContent = dist.name;
+      guideEl.textContent = `${dist.name} کی تحصیل چننے کے لیے کسی بھی ڈبے پر کلک کریں`;
+      navEl.innerHTML = `<a class="back-btn" href="faisalabad-division.html">← واپس فیصل آباد ڈویژن</a>`;
+      contentEl.innerHTML = `<div class="list-grid">` + dist.tehsils.map(t => `
+        <div class="panel ${dist.theme}" data-href="?district=${dKey}&tehsil=${t.id}" data-kind="internal">
+          <div class="icon-circle">${dist.icon}</div>
+          <h2>${t.name}</h2>
+          <p>${dist.name}</p>
+          <a class="btn ${dist.btn}" href="?district=${dKey}&tehsil=${t.id}">کھولیں</a>
+        </div>
+      `).join("") + `</div>`;
+    } else {
+      guideEl.textContent = "اپنے متعلقہ ضلع پر کلک کر کے اپنی تحصیل جوائن کریں";
+      contentEl.innerHTML = `<div class="list-grid">` + Object.entries(DATA).map(([key, dist]) => `
+        <div class="panel ${dist.theme}" data-href="?district=${key}" data-kind="internal">
+          <div class="icon-circle">${dist.icon}</div>
+          <h2>${dist.name}</h2>
+          <p>${dist.tehsils.length} تحصیلیں</p>
+          <a class="btn ${dist.btn}" href="?district=${key}">تحصیلیں دیکھیں</a>
+        </div>
+      `).join("") + `</div>`;
+    }
+
+    bindClickablePanels();
+  </script>
+</body>
+</html>
