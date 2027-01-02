@@ -4,25 +4,25 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>فیصل آباد ڈویژن مویشی مرکز</title>
-  <link href="https://fonts.googleapis.com/css2?family=Gulzar&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Gulzar&family=Noto+Nastaliq+Urdu:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Noto Nastaliq Urdu", "Gulzar", serif;
-      background: #f3f1ea;
+      font-family: "Gulzar", "Noto Nastaliq Urdu", serif;
+      background: #f2efe7;
       color: #13221a;
-      padding-bottom: 64px;
-      line-height: 1.75;
+      padding-bottom: 66px;
+      line-height: 1.35;
     }
 
     /* ہیڈر */
     .hero {
-      background: radial-gradient(circle at 75% 20%, #1f7a46 0%, #0d4726 68%, #083019 100%);
+      background: radial-gradient(circle at 70% 15%, #248a4f 0%, #0f4e2b 65%, #083019 100%);
       color: #fff;
-      padding: 14px 14px 20px;
-      border-bottom-left-radius: 22px;
-      border-bottom-right-radius: 22px;
+      padding: 14px 14px 24px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
       box-shadow: 0 6px 18px rgba(8, 48, 25, 0.22);
     }
     .hero-inner {
@@ -35,38 +35,39 @@
     }
     .hero-text h1 {
       margin: 0;
-      font-size: 1.55rem;
+      font-size: 1.75rem;
       font-weight: 700;
-      line-height: 1.45;
+      line-height: 1.25;
       color: #fff;
     }
     .hero-text .sub {
-      margin: 2px 0 8px;
-      font-size: 0.88rem;
-      color: #dcfce7;
-      line-height: 1.45;
+      margin: 3px 0 8px;
+      font-size: 0.96rem;
+      color: #e2f7ea;
+      line-height: 1.25;
     }
     .back-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 12px;
+      padding: 4px 13px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(234, 197, 118, 0.7);
+      background: rgba(6, 36, 19, 0.55);
+      border: 1px solid rgba(243, 208, 120, 0.8);
       color: #fff;
       text-decoration: none;
-      font-size: 0.8rem;
+      font-size: 0.86rem;
       font-weight: 700;
+      line-height: 1.2;
     }
     .logo-ring {
-      width: 78px;
-      height: 78px;
-      flex: 0 0 78px;
+      width: 84px;
+      height: 84px;
+      flex: 0 0 84px;
       border-radius: 50%;
       padding: 3px;
-      background: linear-gradient(135deg, #f3d078, #b8862d);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+      background: linear-gradient(135deg, #f3d078, #a97722);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
     }
     .logo-ring img {
       width: 100%;
@@ -80,29 +81,31 @@
     /* ٹکر پٹی */
     .ticker-wrap {
       max-width: 820px;
-      margin: -11px auto 10px;
+      margin: -13px auto 11px;
       padding: 0 10px;
     }
     .ticker-box {
       background: #fffdf7;
-      border: 1.5px solid #d9be7a;
+      border: 1.5px solid #d7bc76;
       border-radius: 999px;
       overflow: hidden;
-      padding: 4px 10px;
-      box-shadow: 0 3px 10px rgba(13, 71, 38, 0.1);
-      white-space: nowrap;
+      padding: 5px 12px;
+      box-shadow: 0 3px 10px rgba(13, 71, 38, 0.12);
+      direction: ltr;
     }
     .ticker-track {
       display: inline-block;
-      padding-right: 100%;
-      animation: marqueeRTL 18s linear infinite;
+      white-space: nowrap;
+      direction: rtl;
+      animation: tickerSlide 20s linear infinite;
       color: #144327;
-      font-size: 0.82rem;
+      font-size: 0.92rem;
       font-weight: 700;
+      line-height: 1.3;
     }
-    @keyframes marqueeRTL {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(100%); }
+    @keyframes tickerSlide {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
     }
 
     .wrap {
@@ -117,18 +120,18 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 12px;
+      padding: 9px 12px;
       margin-bottom: 9px;
-      border-radius: 16px;
-      border: 1.5px solid #d8be7b;
+      border-radius: 18px;
+      border: 1.5px solid #d7bc76;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
       cursor: pointer;
     }
     .action-bar-wa {
-      background: linear-gradient(90deg, #dcefe2 0%, #f7f4e8 55%, #e5f3ea 100%);
+      background: linear-gradient(90deg, #d7ede0 0%, #f7f4e9 55%, #e3f2e8 100%);
     }
     .action-bar-call {
-      background: linear-gradient(90deg, #f6eed6 0%, #fffdf7 55%, #efe2bd 100%);
+      background: linear-gradient(90deg, #f5ecd2 0%, #fffdf8 55%, #ede0b9 100%);
     }
     .action-left {
       display: flex;
@@ -137,48 +140,50 @@
       min-width: 0;
     }
     .action-icon {
-      width: 42px;
-      height: 42px;
-      flex: 0 0 42px;
-      border-radius: 12px;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      border-radius: 14px;
       display: grid;
       place-items: center;
       color: #fff;
       font-weight: 700;
-      font-size: 1.25rem;
+      font-size: 1.35rem;
       box-shadow: 0 2px 6px rgba(0,0,0,0.18);
     }
     .icon-wa { background: #16a34a; }
     .icon-gold { background: linear-gradient(135deg, #c6973f, #8f6218); }
     .action-title {
-      font-size: 0.96rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: #112a1b;
-      line-height: 1.45;
+      line-height: 1.25;
     }
     .action-badge {
       display: inline-block;
       margin-right: 4px;
-      padding: 1px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: #14532d;
       color: #fff;
-      font-size: 0.7rem;
+      font-size: 0.78rem;
       font-weight: 700;
+      line-height: 1.2;
     }
     .pill-cta {
       flex: 0 0 auto;
-      padding: 6px 14px;
+      padding: 7px 16px;
       border-radius: 999px;
       color: #fff;
       text-decoration: none;
-      font-size: 0.84rem;
+      font-size: 0.95rem;
       font-weight: 700;
+      line-height: 1.2;
       white-space: nowrap;
-      box-shadow: inset 0 0 0 1px rgba(243, 208, 120, 0.75);
+      box-shadow: inset 0 0 0 1px rgba(243, 208, 120, 0.8);
     }
-    .cta-green { background: linear-gradient(180deg, #1f7a46, #114d2b); }
-    .cta-brown { background: linear-gradient(180deg, #2d5a3c, #173822); }
+    .cta-green { background: linear-gradient(180deg, #218049, #104a29); }
+    .cta-brown { background: linear-gradient(180deg, #2d5a3c, #163621); }
 
     /* 3x2 آئیکن کارڈز */
     .grid-3 {
@@ -195,19 +200,19 @@
     }
     .tile {
       position: relative;
-      border-radius: 16px;
-      padding: 12px 6px 10px;
+      border-radius: 18px;
+      padding: 11px 6px 9px;
       text-align: center;
       color: #fff;
       cursor: pointer;
       box-shadow: 0 5px 14px rgba(0, 0, 0, 0.14);
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      border: 1.5px solid rgba(255, 255, 255, 0.48);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      min-height: 104px;
+      gap: 5px;
+      min-height: 92px;
     }
     .tile-fb { background: linear-gradient(160deg, #3b82f6, #1d4ed8); }
     .tile-grp { background: linear-gradient(160deg, #2563eb, #1e3a8a); }
@@ -216,64 +221,64 @@
     .tile-course { background: linear-gradient(160deg, #e0a938, #9a6714); }
     .tile-doc { background: linear-gradient(160deg, #229a8a, #0f5c52); }
     .tile-green { background: linear-gradient(160deg, #1f7a46, #0d4726); }
-    .tile-teal { background: linear-gradient(160deg, #0d9488, #115e59); }
-    .tile-amber { background: linear-gradient(160deg, #d97706, #92400e); }
 
     .tile-badge {
       position: absolute;
-      top: -8px;
+      top: -9px;
       background: #fffdf7;
       color: #144327;
       border: 1px solid #d4b468;
       border-radius: 999px;
       padding: 1px 8px;
-      font-size: 0.65rem;
+      font-size: 0.72rem;
       font-weight: 700;
+      line-height: 1.25;
       box-shadow: 0 2px 5px rgba(0,0,0,0.15);
     }
     .tile-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      background: rgba(255, 255, 255, 0.18);
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.2);
       display: grid;
       place-items: center;
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       font-weight: 700;
       line-height: 1;
     }
     .tile-label {
-      font-size: 0.86rem;
+      font-size: 0.96rem;
       font-weight: 700;
-      line-height: 1.35;
+      line-height: 1.22;
     }
 
     /* نیچے گائے اور بھینس کا بینر */
     .media-banner {
       position: relative;
-      border-radius: 16px;
+      border-radius: 18px;
       overflow: hidden;
-      border: 2px solid #d8be7b;
+      border: 2px solid #d7bc76;
       box-shadow: 0 6px 16px rgba(0,0,0,0.14);
       background: #dce8de;
-      min-height: 145px;
+      min-height: 150px;
     }
     .media-banner img {
       width: 100%;
-      height: 168px;
+      height: 170px;
       object-fit: cover;
       display: block;
     }
     .media-caption {
       position: absolute;
-      inset-inline: 8px;
+      inset-inline: 10px;
       bottom: 8px;
-      background: rgba(12, 48, 28, 0.88);
+      background: rgba(12, 48, 28, 0.9);
       color: #fff;
       border-radius: 999px;
       padding: 4px 12px;
-      font-size: 0.8rem;
+      font-size: 0.88rem;
       font-weight: 700;
+      line-height: 1.25;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -284,7 +289,7 @@
       color: #102617;
       padding: 1px 8px;
       border-radius: 999px;
-      font-size: 0.7rem;
+      font-size: 0.76rem;
     }
 
     /* باٹم نیویگیشن */
@@ -304,9 +309,9 @@
       text-align: center;
       text-decoration: none;
       color: #374151;
-      font-size: 0.72rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      line-height: 1.3;
+      line-height: 1.2;
     }
     .nav-item.active { color: #14532d; }
     .nav-item span { display: block; font-size: 1.05rem; }
@@ -321,14 +326,14 @@
         <div id="nav-top"></div>
       </div>
       <div class="logo-ring">
-        <img src="./pir-mahal-logo.jpg" alt="لوگو" onerror="this.outerHTML='<div style=&quot;width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:#14532d;color:#fff;font-size:1.6rem;&quot;>🐄</div>'" />
+        <img src="./pir-mahal-logo.jpg" alt="لوگو" onerror="this.outerHTML='<div style=&quot;width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:#14532d;color:#fff;font-size:1.7rem;&quot;>🐄</div>'" />
       </div>
     </div>
   </header>
 
   <div class="ticker-wrap">
     <div class="ticker-box">
-      <div class="ticker-track" id="ticker-bar">اپنے علاقہ کے ڈیری فارمر بیوپاری سے جڑنے خرید و فروخت اور ریٹس کی اپڈیٹ کے لیے تمام پلیٹ فارم جوائن کرنا ضروری ہے۔</div>
+      <div class="ticker-track" id="ticker-bar">خرید و فروخت اور ریٹس کے لیے تمام پلیٹ فارم جوائن کریں — اپنے علاقہ کے ڈیری فارمر بیوپاری سے جڑیں</div>
     </div>
   </div>
 
@@ -439,7 +444,7 @@
 
     const bannerHTML = `
       <div class="media-banner">
-        <img src="./cow-buffalo.jpg" alt="گائے اور بھینس" onerror="this.outerHTML='<div style=&quot;height:168px;display:grid;place-items:center;color:#14532d;font-weight:700;&quot;>گائے اور بھینس کی تصویر (cow-buffalo.jpg)</div>'" />
+        <img src="./cow-buffalo.jpg" alt="گائے اور بھینس" onerror="this.outerHTML='<div style=&quot;height:170px;display:grid;place-items:center;color:#14532d;font-weight:700;&quot;>گائے اور بھینس کی تصویر (cow-buffalo.jpg)</div>'" />
         <div class="media-caption">
           <span class="media-tag">لائیو منڈی</span>
           <span>پنجاب کا سب سے بڑا ڈیجیٹل مویشی مرکز</span>
