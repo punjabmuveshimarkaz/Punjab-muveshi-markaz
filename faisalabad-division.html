@@ -10,230 +10,339 @@
     body {
       margin: 0;
       font-family: "Noto Nastaliq Urdu", "Gulzar", serif;
-      background: #e9efe9;
+      background: #f3f1ea;
       color: #13221a;
-      line-height: 1.85;
+      padding-bottom: 64px;
+      line-height: 1.75;
     }
-    header {
-      background: linear-gradient(135deg, #0b3b1e, #15803d);
+
+    /* ہیڈر */
+    .hero {
+      background: radial-gradient(circle at 75% 20%, #1f7a46 0%, #0d4726 68%, #083019 100%);
       color: #fff;
-      padding: 5px 8px 4px;
-      text-align: center;
+      padding: 14px 14px 20px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 6px 18px rgba(8, 48, 25, 0.22);
     }
-    .brand-row {
+    .hero-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hero-text h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #fff;
+    }
+    .hero-text .sub {
+      margin: 2px 0 8px;
+      font-size: 0.88rem;
+      color: #dcfce7;
+      line-height: 1.45;
+    }
+    .back-pill {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(234, 197, 118, 0.7);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
     }
-    .brand-logo {
-      width: 24px;
-      height: 24px;
+    .logo-ring {
+      width: 78px;
+      height: 78px;
+      flex: 0 0 78px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #f3d078, #b8862d);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+    }
+    .logo-ring img {
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
       object-fit: cover;
-      border: 1.5px solid #bbf7d0;
-      background: rgba(255, 255, 255, 0.16);
+      display: block;
+      background: #fff;
     }
-    header h1 { margin: 0; font-size: 0.94rem; font-weight: 700; line-height: 1.8; }
-    header .sub { margin: 0; color: #dcfce7; font-size: 0.56rem; line-height: 1.65; }
 
+    /* ٹکر پٹی */
     .ticker-wrap {
-      background: #14532d;
-      color: #fff;
+      max-width: 820px;
+      margin: -11px auto 10px;
+      padding: 0 10px;
+    }
+    .ticker-box {
+      background: #fffdf7;
+      border: 1.5px solid #d9be7a;
+      border-radius: 999px;
       overflow: hidden;
-      padding: 2px 0;
-      border-top: 1px solid rgba(255,255,255,0.15);
+      padding: 4px 10px;
+      box-shadow: 0 3px 10px rgba(13, 71, 38, 0.1);
+      white-space: nowrap;
     }
     .ticker-track {
       display: inline-block;
-      white-space: nowrap;
       padding-right: 100%;
       animation: marqueeRTL 18s linear infinite;
-      font-size: 0.62rem;
-      font-weight: 600;
-      line-height: 1.85;
+      color: #144327;
+      font-size: 0.82rem;
+      font-weight: 700;
     }
     @keyframes marqueeRTL {
       0% { transform: translateX(-100%); }
       100% { transform: translateX(100%); }
     }
 
-    .guide-banner {
-      max-width: 820px;
-      margin: 4px auto 0;
-      padding: 2px 8px;
-      background: #dcfce7;
-      border: 1px solid #86efac;
-      border-right: 3px solid #15803d;
-      border-radius: 6px;
-      color: #0b3b1e;
-      font-size: 0.6rem;
-      font-weight: 700;
-      text-align: center;
-      line-height: 1.8;
-    }
-
     .wrap {
       max-width: 820px;
-      margin: 4px auto 10px;
-      padding: 0 6px;
-    }
-    .back-btn {
-      display: inline-block;
-      margin-bottom: 4px;
-      padding: 1px 7px;
-      background: #fff;
-      color: #0b3b1e;
-      border: 1px solid #15803d;
-      border-radius: 5px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.58rem;
-      line-height: 1.75;
-    }
-
-    .list-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 4px;
-    }
-
-    .panel {
-      background: #fff;
-      border-radius: 7px;
-      padding: 4px 6px;
-      margin-bottom: 4px;
-      box-shadow: 0 1px 5px rgba(11, 59, 30, 0.08);
-      text-align: center;
-      border: 1px solid #d1e2d6;
-      cursor: pointer;
-      overflow: hidden;
-    }
-    .list-grid .panel {
-      margin-bottom: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .panel-green { border-top: 2.5px solid #16a34a; background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 42%); }
-    .panel-blue { border-top: 2.5px solid #2563eb; background: linear-gradient(180deg, #eff6ff 0%, #ffffff 42%); }
-    .panel-teal { border-top: 2.5px solid #0d9488; background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 42%); }
-    .panel-amber { border-top: 2.5px solid #d97706; background: linear-gradient(180deg, #fffbeb 0%, #ffffff 42%); }
-    .panel-dark { border-top: 2.5px solid #111827; background: linear-gradient(180deg, #f3f4f6 0%, #ffffff 42%); }
-    .panel-red { border-top: 2.5px solid #dc2626; background: linear-gradient(180deg, #fef2f2 0%, #ffffff 42%); }
-    .panel-muted { border-top: 2.5px solid #64748b; cursor: default; }
-
-    .card-head {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
       margin: 0 auto;
+      padding: 0 10px;
     }
-    .icon-circle {
-      width: 15px;
-      height: 15px;
-      flex: 0 0 15px;
-      border-radius: 3px;
+
+    /* لمبی ایکشن بارز */
+    .action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+      border-radius: 16px;
+      border: 1.5px solid #d8be7b;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+    }
+    .action-bar-wa {
+      background: linear-gradient(90deg, #dcefe2 0%, #f7f4e8 55%, #e5f3ea 100%);
+    }
+    .action-bar-call {
+      background: linear-gradient(90deg, #f6eed6 0%, #fffdf7 55%, #efe2bd 100%);
+    }
+    .action-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .action-icon {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      border-radius: 12px;
       display: grid;
       place-items: center;
-      background: #15803d;
       color: #fff;
       font-weight: 700;
-      font-size: 0.54rem;
-      line-height: 1;
+      font-size: 1.25rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
     }
-    .panel-blue .icon-circle { background: #1d4ed8; }
-    .panel-teal .icon-circle { background: #0f766e; }
-    .panel-amber .icon-circle { background: #b45309; }
-    .panel-dark .icon-circle { background: #111827; }
-    .panel-red .icon-circle { background: #dc2626; }
-    .panel-muted .icon-circle { background: #64748b; }
-
-    .panel h2 {
-      margin: 0;
-      font-size: 0.64rem;
-      line-height: 1.9;
-      color: #0f291a;
+    .icon-wa { background: #16a34a; }
+    .icon-gold { background: linear-gradient(135deg, #c6973f, #8f6218); }
+    .action-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #112a1b;
+      line-height: 1.45;
     }
-    .panel p {
-      margin: 0 0 3px;
-      font-size: 0.52rem;
-      line-height: 1.8;
-      color: #374151;
+    .action-badge {
+      display: inline-block;
+      margin-right: 4px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #14532d;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
     }
-    .btn {
-      display: block;
-      width: 100%;
-      padding: 2px 4px;
-      border-radius: 4px;
+    .pill-cta {
+      flex: 0 0 auto;
+      padding: 6px 14px;
+      border-radius: 999px;
+      color: #fff;
       text-decoration: none;
+      font-size: 0.84rem;
       font-weight: 700;
-      font-size: 0.58rem;
-      line-height: 1.8;
-      color: #fff;
+      white-space: nowrap;
+      box-shadow: inset 0 0 0 1px rgba(243, 208, 120, 0.75);
     }
-    .btn-green { background: #15803d; }
-    .btn-blue { background: #1d4ed8; }
-    .btn-teal { background: #0f766e; }
-    .btn-amber { background: #b45309; }
-    .btn-dark { background: #111827; }
-    .btn-red { background: #dc2626; }
-    .btn-muted { background: #475569; pointer-events: none; }
+    .cta-green { background: linear-gradient(180deg, #1f7a46, #114d2b); }
+    .cta-brown { background: linear-gradient(180deg, #2d5a3c, #173822); }
 
-    .footer-card {
-      background: #fff;
-      border-radius: 7px;
-      padding: 4px 6px;
-      margin-top: 5px;
+    /* 3x2 آئیکن کارڈز */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+    .tile {
+      position: relative;
+      border-radius: 16px;
+      padding: 12px 6px 10px;
       text-align: center;
-      border-right: 3px solid #15803d;
-    }
-    .footer-card h3 { margin: 0; color: #0b3b1e; font-size: 0.64rem; line-height: 1.8; }
-    .footer-card p { margin: 0; font-size: 0.52rem; line-height: 1.75; }
-
-    .bottom-visual {
-      margin-top: 6px;
-      border-radius: 8px;
-      overflow: hidden;
-      min-height: 120px;
-      background: #dce8de;
-      border: 1.5px dashed #15803d;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      color: #14532d;
-      font-size: 0.64rem;
-      font-weight: 700;
+      gap: 6px;
+      min-height: 104px;
     }
-    .bottom-visual img {
+    .tile-fb { background: linear-gradient(160deg, #3b82f6, #1d4ed8); }
+    .tile-grp { background: linear-gradient(160deg, #2563eb, #1e3a8a); }
+    .tile-yt { background: linear-gradient(160deg, #ef4444, #991b1b); }
+    .tile-tt { background: linear-gradient(160deg, #1f2937, #090d16); }
+    .tile-course { background: linear-gradient(160deg, #e0a938, #9a6714); }
+    .tile-doc { background: linear-gradient(160deg, #229a8a, #0f5c52); }
+    .tile-green { background: linear-gradient(160deg, #1f7a46, #0d4726); }
+    .tile-teal { background: linear-gradient(160deg, #0d9488, #115e59); }
+    .tile-amber { background: linear-gradient(160deg, #d97706, #92400e); }
+
+    .tile-badge {
+      position: absolute;
+      top: -8px;
+      background: #fffdf7;
+      color: #144327;
+      border: 1px solid #d4b468;
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    }
+    .tile-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .tile-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    /* نیچے گائے اور بھینس کا بینر */
+    .media-banner {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid #d8be7b;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.14);
+      background: #dce8de;
+      min-height: 145px;
+    }
+    .media-banner img {
       width: 100%;
-      max-height: 185px;
+      height: 168px;
       object-fit: cover;
       display: block;
     }
+    .media-caption {
+      position: absolute;
+      inset-inline: 8px;
+      bottom: 8px;
+      background: rgba(12, 48, 28, 0.88);
+      color: #fff;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .media-tag {
+      background: #d9a441;
+      color: #102617;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+    }
+
+    /* باٹم نیویگیشن */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      inset-inline: 0;
+      background: #fffdf8;
+      border-top: 1px solid #dfd5bd;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 5px 4px;
+      z-index: 40;
+      box-shadow: 0 -4px 14px rgba(0,0,0,0.08);
+    }
+    .nav-item {
+      text-align: center;
+      text-decoration: none;
+      color: #374151;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .nav-item.active { color: #14532d; }
+    .nav-item span { display: block; font-size: 1.05rem; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand-row">
-      <img class="brand-logo" src="./pir-mahal-logo.jpg" alt="پنجاب مویشی مرکز لوگو" onerror="this.outerHTML='<div class=&quot;brand-logo&quot; style=&quot;display:grid;place-items:center;font-size:0.72rem;&quot;>🐄</div>'" />
-      <h1 id="page-title">فیصل آباد ڈویژن مویشی مرکز</h1>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h1 id="page-title">فیصل آباد ڈویژن مویشی مرکز</h1>
+        <div class="sub" id="page-sub">کسانوں کا ڈیجیٹل نیٹ ورک</div>
+        <div id="nav-top"></div>
+      </div>
+      <div class="logo-ring">
+        <img src="./pir-mahal-logo.jpg" alt="لوگو" onerror="this.outerHTML='<div style=&quot;width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:#14532d;color:#fff;font-size:1.6rem;&quot;>🐄</div>'" />
+      </div>
     </div>
-    <div class="sub" id="page-sub">کسانوں کا سب سے بڑا اور قابل اعتماد ڈیجیٹل نیٹ ورک</div>
   </header>
 
   <div class="ticker-wrap">
-    <div class="ticker-track" id="ticker-bar">اپنے علاقہ کے ڈیری فارمر بیوپاری سے جڑنے خرید و فروخت اور ریٹس کی اپڈیٹ کے لیے تمام پلیٹ فارم جوائن کرنا ضروری ہے۔</div>
+    <div class="ticker-box">
+      <div class="ticker-track" id="ticker-bar">اپنے علاقہ کے ڈیری فارمر بیوپاری سے جڑنے خرید و فروخت اور ریٹس کی اپڈیٹ کے لیے تمام پلیٹ فارم جوائن کرنا ضروری ہے۔</div>
+    </div>
   </div>
 
-  <div class="guide-banner" id="guide-banner">اپنے متعلقہ ضلع پر کلک کر کے اپنی تحصیل جوائن کریں</div>
-
   <main class="wrap">
-    <div id="nav-top"></div>
     <section id="content"></section>
   </main>
+
+  <nav class="bottom-nav">
+    <a class="nav-item active" href="faisalabad-division.html"><span>🏠</span>گھر</a>
+    <a class="nav-item" href="?district=tts"><span>🏪</span>منڈی</a>
+    <a class="nav-item" href="?district=fsd"><span>💼</span>خدمات</a>
+    <a class="nav-item" href="https://wa.me/923457161037" target="_blank" rel="noopener noreferrer"><span>📞</span>رابطہ</a>
+    <a class="nav-item" href="https://www.facebook.com/share/1FUHt3Laim/" target="_blank" rel="noopener noreferrer"><span>👤</span>پروفائل</a>
+  </nav>
 
   <script>
     const SHARED = {
@@ -241,16 +350,13 @@
       fbPage: "https://www.facebook.com/share/1FUHt3Laim/",
       courseUrl: "https://www.facebook.com/share/1FUHt3Laim/",
       ttDivision: "https://www.tiktok.com/@fsdmuveshimarkaz",
-      ytDivision: "https://www.youtube.com/@fsdmuveshimarkaz",
-      ttPunjab: "https://www.tiktok.com/@punjabmuveshimarkaz"
+      ytDivision: "https://www.youtube.com/@fsdmuveshimarkaz"
     };
 
     const DATA = {
       tts: {
         name: "ضلع ٹوبہ ٹیک سنگھ",
-        theme: "panel-green",
-        btn: "btn-green",
-        icon: "🏛",
+        theme: "tile-green",
         tehsils: [
           { id: "ttsingh", short: "ٹوبہ ٹیک سنگھ", name: "ٹوبہ ٹیک سنگھ مویشی مرکز", fb: "https://www.facebook.com/share/g/1KQZmbW3nq/", wa: "https://chat.whatsapp.com/GABRuljqqE55RBhVn2imV4" },
           { id: "gojra", short: "گوجرہ", name: "گوجرہ مویشی مرکز", fb: "https://www.facebook.com/share/g/18yzraR4ZG/", wa: "https://chat.whatsapp.com/GjsCY5d4zW4520z8mugbRk" },
@@ -260,9 +366,7 @@
       },
       fsd: {
         name: "ضلع فیصل آباد",
-        theme: "panel-blue",
-        btn: "btn-blue",
-        icon: "◈",
+        theme: "tile-fb",
         tehsils: [
           { id: "fsdcity", short: "فیصل آباد", name: "فیصل آباد مویشی مرکز", fb: "https://www.facebook.com/share/g/1FUTNAgMLP/", wa: "https://chat.whatsapp.com/LWqBJP5TCYOFTtQx7cGZc2" },
           { id: "jaranwala", short: "جڑانوالا", name: "جڑانوالا مویشی مرکز", fb: "https://www.facebook.com/groups/4773940392890236/", wa: "https://chat.whatsapp.com/IeNSORGDl7d5zg4076VQWF" },
@@ -273,9 +377,7 @@
       },
       jhang: {
         name: "ضلع جھنگ",
-        theme: "panel-teal",
-        btn: "btn-teal",
-        icon: "❖",
+        theme: "tile-doc",
         tehsils: [
           { id: "jhangcity", short: "جھنگ", name: "جھنگ مویشی مرکز", fb: "https://www.facebook.com/groups/1186271420501245/", wa: "https://chat.whatsapp.com/CzWjFH7RICx28nHH7F176w" },
           { id: "shorkot", short: "شور کوٹ", name: "شور کوٹ مویشی مرکز", fb: "https://www.facebook.com/share/g/1Fpn9aphAn/", wa: "https://chat.whatsapp.com/DzzQSdPTQmSGWv3o3gjHfa" },
@@ -285,9 +387,7 @@
       },
       chiniot: {
         name: "ضلع چنیوٹ",
-        theme: "panel-amber",
-        btn: "btn-amber",
-        icon: "✦",
+        theme: "tile-course",
         tehsils: [
           { id: "chiniotcity", short: "چنیوٹ", name: "چنیوٹ مویشی مرکز", fb: "https://www.facebook.com/share/g/1EVDpCpara/", wa: "https://chat.whatsapp.com/ICbLq2aKU2mGUZWKw6emiB" },
           { id: "bhawana", short: "بھوانہ", name: "بھوانہ مویشی مرکز", fb: "https://www.facebook.com/share/g/1ECVMKu7vG/", wa: "https://chat.whatsapp.com/EfqJGfvrB3t6z4UdO8GLop" },
@@ -311,24 +411,21 @@
           setTimeout(() => { window.open(href, "_blank", "noopener,noreferrer"); }, 700);
           return;
         }
-        window.open(href, "_blank", "noopener,noreferrer");
-        return;
       }
       window.open(href, "_blank", "noopener,noreferrer");
     }
 
-    function bindClickablePanels() {
-      document.querySelectorAll(".panel[data-href]").forEach(panel => {
-        const href = panel.getAttribute("data-href");
-        const kind = panel.getAttribute("data-kind") || "external";
-        panel.addEventListener("click", (e) => openTarget(href, kind, e));
-        const anchor = panel.querySelector("a.btn");
-        if (anchor) {
-          anchor.addEventListener("click", (e) => {
+    function bindClickable() {
+      document.querySelectorAll("[data-href]").forEach(el => {
+        const href = el.getAttribute("data-href");
+        const kind = el.getAttribute("data-kind") || "external";
+        el.addEventListener("click", (e) => openTarget(href, kind, e));
+        el.querySelectorAll("a").forEach(a => {
+          a.addEventListener("click", (e) => {
             e.stopPropagation();
             openTarget(href, kind, e);
           });
-        }
+        });
       });
     }
 
@@ -337,96 +434,103 @@
     const tKey = params.get("tehsil");
 
     const titleEl = document.getElementById("page-title");
-    const guideEl = document.getElementById("guide-banner");
     const navEl = document.getElementById("nav-top");
     const contentEl = document.getElementById("content");
+
+    const bannerHTML = `
+      <div class="media-banner">
+        <img src="./cow-buffalo.jpg" alt="گائے اور بھینس" onerror="this.outerHTML='<div style=&quot;height:168px;display:grid;place-items:center;color:#14532d;font-weight:700;&quot;>گائے اور بھینس کی تصویر (cow-buffalo.jpg)</div>'" />
+        <div class="media-caption">
+          <span class="media-tag">لائیو منڈی</span>
+          <span>پنجاب کا سب سے بڑا ڈیجیٹل مویشی مرکز</span>
+        </div>
+      </div>
+    `;
 
     if (dKey && DATA[dKey] && tKey) {
       const dist = DATA[dKey];
       const t = dist.tehsils.find(item => item.id === tKey) || dist.tehsils[0];
       const waMsg = encodeURIComponent(`السلام علیکم، مجھے ${t.name} (${dist.name}) میں جانور خرید و فروخت کے حوالے سے رابطہ کرنا ہے۔`);
       titleEl.textContent = t.name;
-      guideEl.textContent = `${dist.name} — ${t.short} کے تمام گروپس جوائن کرنے کے لیے کسی بھی ڈبے پر کلک کریں`;
-      navEl.innerHTML = `<a class="back-btn" href="?district=${dKey}">← واپس ${dist.name}</a>`;
+      navEl.innerHTML = `<a class="back-pill" href="?district=${dKey}">← واپس ${dist.name}</a>`;
       contentEl.innerHTML = `
-        <div class="panel panel-green" data-href="${t.wa}" data-kind="external">
-          <div class="card-head"><span class="icon-circle">◉</span><h2>واٹس ایپ گروپ (صرف ${t.short})</h2></div>
-          <p>${t.short} کے کسانوں اور بیوپاریوں کا براہِ راست گروپ</p>
-          <a class="btn btn-green" href="${t.wa}" target="_blank" rel="noopener noreferrer">گروپ جوائن کریں</a>
+        <div class="action-bar action-bar-wa" data-href="${t.wa}" data-kind="external">
+          <div class="action-left">
+            <div class="action-icon icon-wa">💬</div>
+            <div class="action-title">واٹس ایپ گروپ <span class="action-badge">صرف ${t.short}</span></div>
+          </div>
+          <a class="pill-cta cta-green" href="${t.wa}" target="_blank" rel="noopener noreferrer">← جوائن کریں</a>
         </div>
 
-        <div class="panel panel-green" data-href="https://wa.me/${SHARED.waPhone}?text=${waMsg}" data-kind="external">
-          <div class="card-head"><span class="icon-circle">☎</span><h2>جانور خرید و فروخت — ${t.short}</h2></div>
-          <p>واٹس ایپ پر براہِ راست رابطہ</p>
-          <a class="btn btn-green" href="https://wa.me/${SHARED.waPhone}?text=${waMsg}" target="_blank" rel="noopener noreferrer">واٹس ایپ پر رابطہ کریں</a>
+        <div class="action-bar action-bar-call" data-href="https://wa.me/${SHARED.waPhone}?text=${waMsg}" data-kind="external">
+          <div class="action-left">
+            <div class="action-icon icon-gold">📞</div>
+            <div class="action-title">خرید و فروخت رابطہ</div>
+          </div>
+          <a class="pill-cta cta-brown" href="https://wa.me/${SHARED.waPhone}?text=${waMsg}" target="_blank" rel="noopener noreferrer">رابطہ کریں</a>
         </div>
 
-        <div class="list-grid">
-          <div class="panel panel-blue" data-href="${SHARED.fbPage}" data-kind="fb">
-            <div class="card-head"><span class="icon-circle">f</span><h2>فیس بک پیج</h2></div>
-            <p>${t.short} اور فیصل آباد</p>
-            <a class="btn btn-blue" href="${SHARED.fbPage}" target="_blank" rel="noopener noreferrer">پیج کھولیں</a>
+        <div class="grid-3">
+          <div class="tile tile-fb" data-href="${SHARED.fbPage}" data-kind="fb">
+            <div class="tile-icon">f</div>
+            <div class="tile-label">فیس بک پیج</div>
           </div>
-          <div class="panel panel-blue" data-href="${t.fb}" data-kind="fb">
-            <div class="card-head"><span class="icon-circle">❖</span><h2>فیس بک گروپ</h2></div>
-            <p>صرف ${t.short}</p>
-            <a class="btn btn-blue" href="${t.fb}" target="_blank" rel="noopener noreferrer">گروپ کھولیں</a>
+          <div class="tile tile-grp" data-href="${t.fb}" data-kind="fb">
+            <div class="tile-icon">👥</div>
+            <div class="tile-label">فیس بک گروپ</div>
           </div>
-          <div class="panel panel-dark" data-href="${SHARED.ttDivision}" data-kind="external">
-            <div class="card-head"><span class="icon-circle">♪</span><h2>ٹک ٹاک اکاؤنٹ</h2></div>
-            <p>${t.short} اور فیصل آباد</p>
-            <a class="btn btn-dark" href="${SHARED.ttDivision}" target="_blank" rel="noopener noreferrer">اکاؤنٹ کھولیں</a>
+          <div class="tile tile-yt" data-href="${SHARED.ytDivision}" data-kind="external">
+            <div class="tile-icon">▶</div>
+            <div class="tile-label">یوٹیوب چینل</div>
           </div>
-          <div class="panel panel-red" data-href="${SHARED.ytDivision}" data-kind="external">
-            <div class="card-head"><span class="icon-circle">▶</span><h2>یوٹیوب چینل</h2></div>
-            <p>${t.short} اور فیصل آباد</p>
-            <a class="btn btn-red" href="${SHARED.ytDivision}" target="_blank" rel="noopener noreferrer">چینل کھولیں</a>
+          <div class="tile tile-tt" data-href="${SHARED.ttDivision}" data-kind="external">
+            <div class="tile-icon">♪</div>
+            <div class="tile-label">ٹک ٹاک</div>
           </div>
-          <div class="panel panel-blue" data-href="${SHARED.courseUrl}" data-kind="fb">
-            <div class="card-head"><span class="icon-circle">▤</span><h2>ڈیری فارمنگ کورس</h2></div>
-            <p>فیس بک پر کورس دیکھیں</p>
-            <a class="btn btn-blue" href="${SHARED.courseUrl}" target="_blank" rel="noopener noreferrer">کورس کھولیں</a>
+          <div class="tile tile-course" data-href="${SHARED.courseUrl}" data-kind="fb">
+            <span class="tile-badge">+ سرٹیفکیٹ</span>
+            <div class="tile-icon">📘</div>
+            <div class="tile-label">ڈیری کورس</div>
           </div>
-          <div class="panel panel-muted">
-            <div class="card-head"><span class="icon-circle">+</span><h2>ایمرجنسی ڈاکٹر</h2></div>
-            <p>الٹراساؤنڈ (جلد آرہا ہے)</p>
-            <span class="btn btn-muted">انشاء اللہ جلد</span>
+          <div class="tile tile-doc">
+            <div class="tile-icon">🩺</div>
+            <div class="tile-label">ڈاکٹر و الٹراساؤنڈ</div>
           </div>
         </div>
-
-        <div class="footer-card">
-          <h3>${t.name}</h3>
-          <p>آپ کا نیٹ ورک ہی فیصلہ کرتا ہے کہ آپ کس مقام پر ہوں گے۔</p>
-        </div>
-
-        <div class="bottom-visual">
-          <img src="./cow-buffalo.jpg" alt="گائے اور بھینس" onerror="this.outerHTML='<div>گائے اور بھینس کی تصویر کے لیے جگہ (cow-buffalo.jpg)</div>'" />
-        </div>
+        ${bannerHTML}
       `;
     } else if (dKey && DATA[dKey]) {
       const dist = DATA[dKey];
       titleEl.textContent = dist.name;
-      guideEl.textContent = `${dist.name} کی تحصیل چننے کے لیے کسی بھی ڈبے پر کلک کریں`;
-      navEl.innerHTML = `<a class="back-btn" href="faisalabad-division.html">← واپس فیصل آباد ڈویژن</a>`;
-      contentEl.innerHTML = `<div class="list-grid">` + dist.tehsils.map(t => `
-        <div class="panel ${dist.theme}" data-href="?district=${dKey}&tehsil=${t.id}" data-kind="internal">
-          <div class="card-head"><span class="icon-circle">${dist.icon}</span><h2>${t.name}</h2></div>
-          <p>${dist.name}</p>
-          <a class="btn ${dist.btn}" href="?district=${dKey}&tehsil=${t.id}">کھولیں</a>
+      navEl.innerHTML = `<a class="back-pill" href="faisalabad-division.html">← واپس فیصل آباد ڈویژن</a>`;
+      contentEl.innerHTML = `
+        <div class="grid-2">
+          ${dist.tehsils.map(t => `
+            <div class="tile ${dist.theme}" data-href="?district=${dKey}&tehsil=${t.id}" data-kind="internal">
+              <div class="tile-icon">🐄</div>
+              <div class="tile-label">${t.name}</div>
+            </div>
+          `).join("")}
         </div>
-      `).join("") + `</div>`;
+        ${bannerHTML}
+      `;
     } else {
-      guideEl.textContent = "اپنے متعلقہ ضلع پر کلک کر کے اپنی تحصیل جوائن کریں";
-      contentEl.innerHTML = `<div class="list-grid">` + Object.entries(DATA).map(([key, dist]) => `
-        <div class="panel ${dist.theme}" data-href="?district=${key}" data-kind="internal">
-          <div class="card-head"><span class="icon-circle">${dist.icon}</span><h2>${dist.name}</h2></div>
-          <p>${dist.tehsils.length} تحصیلیں</p>
-          <a class="btn ${dist.btn}" href="?district=${key}">تحصیلیں دیکھیں</a>
+      titleEl.textContent = "فیصل آباد ڈویژن مویشی مرکز";
+      navEl.innerHTML = `<span class="back-pill">اپنے متعلقہ ضلع پر کلک کر کے اپنی تحصیل جوائن کریں</span>`;
+      contentEl.innerHTML = `
+        <div class="grid-2">
+          ${Object.entries(DATA).map(([key, dist]) => `
+            <div class="tile ${dist.theme}" data-href="?district=${key}" data-kind="internal">
+              <div class="tile-icon">🏛</div>
+              <div class="tile-label">${dist.name}</div>
+            </div>
+          `).join("")}
         </div>
-      `).join("") + `</div>`;
+        ${bannerHTML}
+      `;
     }
 
-    bindClickablePanels();
+    bindClickable();
   </script>
 </body>
 </html>
